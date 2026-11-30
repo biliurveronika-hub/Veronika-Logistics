@@ -471,14 +471,43 @@ a{color:var(--blue)}
     </section>
     ${wantsQuestion ? '' : `<section class="card cons-card"><span class="kicker" style="color:#9DBBD9">Наступний крок</span><h2>Консультація <em>зі мною</em></h2><p class="sub">Година онлайн: розберемо вашу ситуацію, з чого почати саме вам і який формат навчання підходить. Консультація платна — ${cons}${CP ? ' замість 50 € до 31 грудня' : ''}.</p><ul class="cons-l"><li>Якщо підете на курс — вартість консультації зараховується</li><li>🎁 Після оплати — три подарунки: гайд «7 помилок», словник логіста і самоперевірка перед співбесідою</li></ul><a class="btn" href="/?c=1#konsultaciya" style="background:#fff;color:#17313F">Записатися на консультацію</a></section>`}
     ${top.replace('<span class="kicker">Вам підходить</span>', wantsQuestion ? '<span class="kicker">Вам підходить</span>' : '<span class="kicker">Або одразу на навчання</span>')}
+    <section class="card" id="askCard">
+      <span class="kicker">Є питання або ще думаєте?</span>
+      <h2>Залиште номер — <em>я напишу вам</em></h2>
+      <p class="sub">Відповім на питання про курс і, якщо вирішите, надішлю реквізити для оплати. Без спаму — лише одне повідомлення від мене.</p>
+      ${contactForm('Надіслати номер')}
+    </section>
     <section class="card">${proofHTML()}</section>
     <button type="button" class="back" data-back>← Змінити відповіді</button>`;
     stage.querySelector('[data-back]').onclick = () => { fromFree = false; go(VQ().length - 1); };
     window.scrollTo(0, 0);
     track('ViewContent', { content_name: 'kviz_paket_' + (wantsQuestion ? 'vp' : pk) });
-    /* у групу без номера НЕ шлемо (Вероніці нема куди писати) — відповіді зберігаємо,
-       і головна додасть їх до заявки, коли людина залишить номер (бронь чи консультація) */
-    saveNote('показали ' + (wantsQuestion ? 'консультацію «Ваше питання»' : PK[pk].name));
+    const shown = wantsQuestion ? 'консультацію «Ваше питання»' : PK[pk].name;
+    /* без номера в групу НЕ шлемо — відповіді зберігаємо, і головна додасть їх до заявки
+       (бронь чи консультація); а тут картка йде тільки коли людина сама залишила номер */
+    saveNote('показали ' + shown);
+    wireForm(async (name, ct, phone, f, sb, err) => {
+      let ok = false;
+      try {
+        const res = await sendLead({
+          name, contact: (CT_LABEL[ct] + ': ' + phone).slice(0, 200), contact_type: ct, contact_value: phone,
+          interests: ['Квіз → залишив(ла) номер'],
+          message: ('🧭 Квіз пройдено → показали ' + shown + ' · не забронював(ла), просить написати' + ownerLine() + '\n\n' + answers()).slice(0, 2000),
+          company: f.company.value
+        });
+        ok = res.ok;
+      } catch (x) {}
+      if (!ok) {
+        err.innerHTML = 'Не вдалося надіслати. Напишіть мені, будь ласка, в <a href="https://www.instagram.com/veronika_logistics/" rel="noopener">Instagram</a> — відповім там.';
+        err.hidden = false; sb.disabled = false; sb.textContent = 'Надіслати номер';
+        return;
+      }
+      saveNote('показали ' + shown + ' · номер уже залишав(ла) в квізі');
+      track('Lead', { content_name: 'kviz_nomer' });
+      stage.querySelector('#askCard').innerHTML = `<div class="big" style="text-align:center;font-size:40px">✅</div>
+        <h2 style="text-align:center">${esc(name.split(' ')[0])}, дякую!</h2>
+        <p class="sub" style="text-align:center">Я напишу вам ${ct === 'call' ? 'або подзвоню ' : ''}на ${esc(phone)} найближчим часом.</p>`;
+    });
   }
 
   render();
