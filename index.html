@@ -2621,6 +2621,7 @@ setTimeout(function () {
     const P = PKG[pkg()];
     const interests = [isConsult ? (kind() === 'urgent' ? 'Термінова консультація (70 €, акція до 31.12)' : 'Консультація за записом (35 €, акція до 31.12)') : 'Курс · ' + P.name + ' — ' + P.v + ' €'];
     const q = form.msg.value.trim();
+    const kvizNote = (() => { try { return sessionStorage.getItem('vl_kviz_note') || ''; } catch (e) { return ''; } })();
     const msg = isConsult
       ? (kind() === 'urgent' ? '⚡ ТЕРМІНОВА консультація · 70 € (акція до 31.12)' : '💬 Запит на консультацію за записом · 35 € (акція до 31.12)') + ' · попереджено, що платна' + (q ? '\n\nПитання: ' + q : '') + '\n\n🎁 Після оплати надіслати три подарунки:\n• гайд: https://veronika-logistics.com/gayd-437e503b2cc2e2468852f9293ec89ac6/\n• словник: https://veronika-logistics.com/slovnyk-c1feeeac9c1a20b2bc84ce3c41bf3fa8/\n• самоперевірка: https://veronika-logistics.com/samoperevirka-e14394af9b6311a1da4280fdc1a76b52/'
       : '🎟 Бронює місце · ' + P.name + ' · ' + P.v + ' €' + (BF ? ' (Black Friday до 5.12)' : '') + ' · ' + P.parts + '\n\n➡️ Надіслати реквізити для оплати\n\n🎁 Після оплати надіслати три подарунки:\n• гайд: https://veronika-logistics.com/gayd-437e503b2cc2e2468852f9293ec89ac6/\n• словник: https://veronika-logistics.com/slovnyk-c1feeeac9c1a20b2bc84ce3c41bf3fa8/\n• самоперевірка: https://veronika-logistics.com/samoperevirka-e14394af9b6311a1da4280fdc1a76b52/';
@@ -2645,7 +2646,8 @@ setTimeout(function () {
           contact_value: cInput.value.slice(0, 100),
           preferred: form.preferred.value,
           interests,
-          message: msg.slice(0, 2000),
+          /* відповіді квізу /anketa/, якщо людина прийшла звідти — вставляємо перед подарунками */
+          message: (kvizNote ? msg.replace('\n\n🎁', '\n\n🧭 ' + kvizNote + '\n\n🎁') : msg).slice(0, 2000),
           company: form.company.value,
           source: location.href.split('#')[0],
           ref: firstVisit.ref,

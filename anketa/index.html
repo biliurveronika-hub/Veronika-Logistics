@@ -217,6 +217,8 @@ a{color:var(--blue)}
     '• Готові інвестувати: ' + A.invest +
     (A.decide && (A.invest !== FREE || fromFree) ? '\n• Рішення: ' + A.decide : '') +
     (Array.isArray(TEST) && TEST.length ? '\n\nТест «Чи підходить логістика»:\n' + TEST.map(x => '• ' + x[0] + ' — ' + x[1]).join('\n') : '');
+  /* відповіді квізу для заявки з головної (vl_kviz_note читає форма на головній) */
+  const saveNote = what => { try { sessionStorage.setItem('vl_kviz_note', ('Квіз пройдено → ' + what + ownerLine() + '\n' + answers()).slice(0, 900)); } catch (e) {} };
 
   /* ознаки живої людини — воркер відсіює ботів по них */
   const bornAt = Date.now();
@@ -321,17 +323,9 @@ a{color:var(--blue)}
     stage.querySelector('[data-form]').onclick = lessonForm;
     stage.querySelector('#tgGo').addEventListener('click', () => {
       track('Lead', { content_name: 'kviz_free_telegram' });
-      try { if (sessionStorage.getItem('vl_kviz_tg')) return; sessionStorage.setItem('vl_kviz_tg', '1'); } catch (e) {}
-      fetch(LEAD_ENDPOINT, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-        body: JSON.stringify({
-          name: 'Пішли в Telegram-бот', contact: 'номер — у ManyChat → Contacts (канал Telegram, @' + TG_BOT + ')',
-          interests: ['Безкоштовний урок'],
-          message: '❄️ Безкоштовний урок · квіз → Telegram-бот' + ownerLine() + '\n\n' + answers(),
-          company: '', source: location.href.split('#')[0], ref: firstVisit.ref, utm: firstVisit.utm,
-          t: Date.now() - bornAt, hi: touches
-        })
-      }).catch(() => {});
+      /* картку без номера в групу НЕ шлемо — номер буде в ManyChat; відповіді
+         зберігаємо: якщо людина потім залишить номер на головній, вони підуть із заявкою */
+      saveNote('❄️ ходив(ла) за безкоштовним уроком у Telegram-бот');
     });
   }
   function lessonForm(){
@@ -482,23 +476,9 @@ a{color:var(--blue)}
     stage.querySelector('[data-back]').onclick = () => { fromFree = false; go(VQ().length - 1); };
     window.scrollTo(0, 0);
     track('ViewContent', { content_name: 'kviz_paket_' + (wantsQuestion ? 'vp' : pk) });
-    /* відповіді — Вероніці в групу як інформація (без контакту), один раз */
-    try {
-      if (!sessionStorage.getItem('vl_kviz_sent')) {
-        sessionStorage.setItem('vl_kviz_sent', '1');
-        fetch(LEAD_ENDPOINT, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-          body: JSON.stringify({
-            name: (LEAD && LEAD.name) || 'Без контакту',
-            contact: LEAD && LEAD.phone ? 'Телефон: ' + LEAD.phone : 'контакту немає — показали тарифи',
-            interests: ['Квіз → тарифи'],
-            message: '🧭 Квіз пройдено → показали ' + (wantsQuestion ? 'консультацію «Ваше питання»' : PK[pk].name) + '' + ownerLine() + '\n\n' + answers(),
-            company: '', source: location.href.split('#')[0], ref: firstVisit.ref, utm: firstVisit.utm,
-            t: Date.now() - bornAt, hi: touches
-          })
-        }).catch(() => {});
-      }
-    } catch (x) {}
+    /* у групу без номера НЕ шлемо (Вероніці нема куди писати) — відповіді зберігаємо,
+       і головна додасть їх до заявки, коли людина залишить номер (бронь чи консультація) */
+    saveNote('показали ' + (wantsQuestion ? 'консультацію «Ваше питання»' : PK[pk].name));
   }
 
   render();
