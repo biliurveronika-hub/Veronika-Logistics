@@ -82,6 +82,74 @@ header{position:sticky;top:0;z-index:50;padding:12px 0;background:rgba(238,242,2
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .under{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
 
+/* ---------- свій плеєр поверх YouTube ---------- */
+[hidden]{display:none!important}
+.pslot{position:relative;aspect-ratio:16/9}
+#yt,.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.shield{position:absolute;inset:0;z-index:2;cursor:pointer}
+.poster,.pause,.endscr{z-index:4}
+.poster .resume{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:var(--ios);color:#fff;font-size:13px;font-weight:700}
+.pause{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,36,48,.62);cursor:pointer;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.pause .play{position:static;margin:0;width:70px;height:70px;border-radius:50%;background:var(--ios);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(52,199,89,.25)}
+.pause .play svg{width:28px;margin-left:5px;color:#fff}
+.pause-ch{position:absolute;left:0;right:0;top:14px;text-align:center;color:#CFE0EF;font-size:13px;font-weight:700;letter-spacing:.04em;padding:0 12px}
+.endscr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;background:radial-gradient(120% 120% at 30% 20%,#2A5670,#17313F 60%,#0F2430);color:#fff}
+.endscr b{font-size:clamp(20px,3.4vw,30px);letter-spacing:-.03em}
+.endscr>span{color:#CFE0EF;font-size:15px}
+.end-acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.end-acts a{padding:11px 18px;border-radius:999px;font-weight:800;font-size:14.5px}
+.end-acts .e1{background:var(--ios);color:#fff}.end-acts .e2{background:#fff;color:var(--forest-d)}
+.again{margin-top:10px;background:none;border:0;color:#9DBBD9;font-size:13.5px;font-weight:700}
+@media(max-width:480px){.endscr{gap:2px;padding:10px}.endscr b{font-size:18px}.endscr>span{font-size:13px}.end-acts{margin-top:8px;gap:6px}.end-acts a{padding:9px 14px;font-size:13.5px}.again{margin-top:4px;font-size:12.5px}}
+.ctrl{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:10px;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(10,24,32,.82));color:#fff;opacity:0;transition:opacity .3s;pointer-events:none}
+.player.on .ctrl{opacity:1;pointer-events:auto}
+.player.on.idle .ctrl{opacity:0;pointer-events:none}
+.ctrl button{background:none;border:0;color:#fff;display:grid;place-items:center;flex:none;min-width:34px;height:34px;border-radius:10px}
+.ctrl svg{width:20px;height:20px}
+.c-pp .i-play{display:none}.player.paused .c-pp .i-play{display:block}.player.paused .c-pp .i-pause{display:none}
+.c-time{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;flex:none;min-width:74px}
+.c-bar{position:relative;flex:1;height:22px;cursor:pointer;touch-action:none}
+.c-bar::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.c-fill{position:absolute;left:0;top:9px;height:4px;border-radius:2px;background:var(--ios);width:0}
+.c-fill::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:#fff}
+.c-marks i{position:absolute;top:9px;width:2px;height:4px;background:rgba(15,36,48,.8)}
+.c-sp{font-size:13px;font-weight:800;padding:0 8px;background:rgba(255,255,255,.14)!important}
+/* «на весь екран» там, де браузер не вміє (iPhone) */
+.player.fake-fs{position:fixed!important;inset:0;z-index:200;border-radius:0;aspect-ratio:auto;background:#000}
+.player.fake-fs #yt,.player.fake-fs iframe{top:50%;bottom:auto;height:auto;aspect-ratio:16/9;transform:translateY(-50%)}
+/* міні-плеєр, коли гортаєте вниз */
+.mini-x{display:none}
+.pslot .player{position:absolute;inset:0}
+.player.mini{position:fixed;left:auto;top:auto;right:12px;bottom:84px;width:min(46vw,300px);z-index:70;aspect-ratio:16/9;border-radius:14px;box-shadow:0 20px 40px -12px rgba(0,0,0,.5)}
+.player.mini .ctrl{display:none}
+.player.mini .mini-x{display:grid;place-items:center;position:absolute;right:-8px;top:-8px;z-index:6;width:26px;height:26px;border-radius:50%;border:0;background:#fff;color:var(--forest-d);font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+@media (min-width:861px){.player.mini{bottom:16px}}
+/* розділ зараз */
+.nowch{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--blue)}
+.nowch i{width:7px;height:7px;border-radius:50%;background:var(--ios);flex:none;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+/* кнопки під відео загоряються, коли Вероніка про них каже */
+.two.lit .btn{animation:lit 1.4s var(--ease) 3}
+@keyframes lit{0%,100%{box-shadow:0 16px 36px -14px rgba(23,49,63,.6)}50%{box-shadow:0 0 0 6px rgba(52,199,89,.45),0 16px 36px -14px rgba(23,49,63,.6)}}
+/* конспект */
+.kons{padding:56px 0 0}
+.kons h2{font-size:clamp(28px,4.4vw,44px);margin-top:16px}.kons h2 em{color:var(--blue)}
+.kons-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.kons-dl{padding:12px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14.5px}
+.chs{list-style:none;margin-top:20px;display:grid;gap:8px}
+.ch{background:#fff;border:1.5px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.ch.cur{border-color:var(--ios);box-shadow:0 0 0 3px rgba(52,199,89,.15)}
+.ch-h{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:14px 16px}
+.ch-t{flex:none;min-width:52px;padding:5px 0;border-radius:999px;background:var(--ice);color:var(--blue);font-size:13px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.ch.cur .ch-t{background:var(--ios);color:#fff}
+.ch-n{flex:1;font-weight:700;font-size:16px;letter-spacing:-.01em;line-height:1.3}
+.ch-pl{flex:none;width:30px;height:30px;border-radius:50%;background:var(--forest-d);color:#fff;display:grid;place-items:center}
+.ch-pl svg{width:12px;margin-left:2px}
+.ch ul{margin:0 16px 14px 80px;color:var(--muted);font-size:15px;display:grid;gap:6px}
+.ch li::marker{color:var(--ios)}
+.ch.done .ch-n::after{content:" ✓";color:var(--ios)}
+@media (max-width:560px){.ch ul{margin-left:34px}.c-time{min-width:0;font-size:12px}}
+
 /* подарунки */
 .gifts{padding:70px 0 0}
 .gifts h2,.fm h2,.konsult h2{font-size:clamp(28px,4.4vw,44px);margin-top:16px}
@@ -235,18 +303,58 @@ fbq('track','ViewContent',{content_name:'vsl'});
 
 <section class="player-sec">
   <div class="wrap">
+    <div class="pslot" id="pslot">
     <div class="player" id="player">
+      <div id="yt"></div>
+      <!-- шар поверх YouTube: ловить дотики, щоб YouTube не показував свої кнопки і назву -->
+      <div class="shield" id="shield"></div>
       <button type="button" class="poster" id="poster" aria-label="Дивитися відео">
         <img src="poster.jpg" alt="Як стати міжнародним логістом з нуля за 6 тижнів" width="1280" height="720">
         <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
-        <span class="len">15:42</span>
+        <span class="len" id="posterLen">15:42</span>
+        <span class="resume" id="resume" hidden></span>
       </button>
+      <div class="pause" id="pauseScr" hidden>
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+        <span class="pause-ch" id="pauseCh"></span>
+      </div>
+      <div class="endscr" id="endScr" hidden>
+        <b>Карта у вас є 🙌</b>
+        <span>Хочете пройти її разом зі мною?</span>
+        <div class="end-acts"><a href="#formaty" class="e1">Забронювати місце</a><a href="#konsult" class="e2">Консультація</a></div>
+        <button type="button" class="again" id="again">↺ Дивитися ще раз</button>
+      </div>
+      <div class="ctrl" id="ctrl">
+        <button type="button" class="c-pp" id="cPP" aria-label="Пауза"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg></button>
+        <span class="c-time" id="cTime">0:00</span>
+        <div class="c-bar" id="cBar"><div class="c-buf"></div><div class="c-fill" id="cFill"></div><div class="c-marks" id="cMarks"></div></div>
+        <button type="button" class="c-sp" id="cSp" aria-label="Швидкість">1×</button>
+        <button type="button" class="c-fs" id="cFs" aria-label="На весь екран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+      <button type="button" class="mini-x" id="miniX" aria-label="Закрити міні-плеєр">×</button>
     </div>
-    <div class="two">
+    </div>
+    <div class="nowch" id="nowCh" hidden><i></i><span></span></div>
+    <div class="two" id="two">
       <a href="#formaty" class="btn btn-dark">Забронювати місце <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
       <a href="#konsult" class="btn btn-light">Консультація зі мною <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
     </div>
     <p class="under">🎁 Подивіться до кінця — у відео три подарунки</p>
+  </div>
+</section>
+
+<!-- ============ КОНСПЕКТ ============ -->
+<section class="kons" id="konspekt">
+  <div class="wrap">
+    <div class="kons-head">
+      <div>
+        <span class="label rv">Конспект</span>
+        <h2 class="rv">Головне <em>з відео</em></h2>
+        <p class="sub rv">Натисніть на розділ — відео перейде на цей момент.</p>
+      </div>
+      <button type="button" class="kons-dl rv" id="konsDl">⬇ Зберегти конспект</button>
+    </div>
+    <ol class="chs" id="chs"></ol>
   </div>
 </section>
 
@@ -376,18 +484,155 @@ fbq('track','ViewContent',{content_name:'vsl'});
 
 <script>
 (() => {
-  const YT = 'DEpSqSHUdUQ';
-  /* плеєр: спершу обкладинка, YouTube вантажимо лише після натискання — сторінка відкривається швидше */
-  const poster = document.getElementById('poster');
-  poster.addEventListener('click', () => {
-    const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + YT + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
-    f.title = 'Як стати міжнародним логістом з нуля за 6 тижнів';
-    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-    f.allowFullscreen = true;
-    poster.replaceWith(f);
-    window.fbq && fbq('trackCustom', 'VideoPlay', { content_name: 'vsl' });
+  /* ================= ПЛЕЄР =================
+     Відео грає з YouTube (перегляди рахуються там), але кнопки, назву і «інші відео»
+     YouTube ховаємо: зверху наш шар і наші кнопки. */
+  const VID = 'DEpSqSHUdUQ';
+  const CH = [
+    [0, 'Як стати логістом з нуля', ['5 кроків від нуля до першої співбесіди', 'Без досвіду, без диплома і без знайомих у перевезеннях']],
+    [28, 'Три подарунки', ['Словник логіста — 50 слів трьома мовами', 'Самоперевірка — 20 питань зі співбесід', 'Секретний — розкривається в кінці']],
+    [81, 'Хто я і чому мені можна довіряти', ['Щодня веду вантажі по Європі', 'Бакалавр і магістр логістики в Польщі', 'Від логіста на 5 тірів до начальниці відділу диспетчерів']],
+    [118, '«Колись потім» → «вже пізно»', ['Робота руками без розвитку затягується на роки', 'Справа не в здібностях — просто ніхто не показав, з чого почати']],
+    [166, 'Що зазвичай радять — і чому це не працює', ['Склад і офіс — різні роботи', 'Резюме без знань «закінчується» на першому ж питанні', 'YouTube — шматочки без системи']],
+    [211, 'Для кого це відео', ['Завод, склад чи ресторан за кордоном', 'Мами в декреті', 'Водії, які хочуть за ноутбук', 'Родинний бізнес перевезень']],
+    [230, 'Моя історія', ['Диплом ще не робить вас логістом', 'Усе, що вчила роками, зібрала в систему на тижні']],
+    [276, 'Карта з 5 кроків', ['Уся логіка професії на одному екрані']],
+    [282, 'Крок 1. Хто є хто і на чому возимо', ['Логіст, диспетчер і спедитор — три різні роботи', 'Тір, солувка, бус: тір — 13,6 м і до 24 т']],
+    [335, 'Крок 2. Європа очима логіста', ['Важлива не лише ставка, а й звідки машина поїде далі', 'Дороги, обмеження, транзит', 'Історія про 2 €/км і два дні простою']],
+    [414, 'Крок 3. Час праці водія', ['Тахограф і однакові правила по всій Європі', 'Логіст, який рахує час водія, — логіст, якому довіряють']],
+    [450, 'Крок 4. Біржа і документи', ['Реальний рейс з екрана: біржа → замовлення → CMR → фактура → оплата', 'Це зрозумілі кроки, які повторюються щодня']],
+    [487, 'Крок 5. Резюме і перша співбесіда', ['Резюме — про те, що ви вже вмієте', 'Найчастіше питання на співбесіді — час праці водія']],
+    [547, 'Історії учнів', ['Сергій — з офіціанта в диспетчери', 'Настя — мама в декреті, перший вантаж', 'Богдана — своя транспортна компанія']],
+    [609, 'Два шляхи', ['Самостійно — роками і на власних штрафах', 'Або за готовою схемою з практиком']],
+    [642, 'Навчання: чим відрізняється і як влаштоване', ['Практика на реальних маршрутах і документах', 'Відео + презентації, домашні, дзвінки зі мною', 'Старт будь-коли, доступ на рік']],
+    [701, 'Програма і формати', ['6 тижнів: професія → Європа → робота', 'Два формати, можна частинами']],
+    [807, 'Як почати', ['Забронювати місце або консультація зі мною', 'Консультація платна, її вартість зараховується в курс']],
+    [866, 'Відповіді на сумніви', ['Немає досвіду, складно, немає часу — і що з цим робити']],
+    [898, 'Секретний подарунок і як забрати всі три', ['Гайд «7 помилок, на яких логіст втрачає гроші»', 'Подарунки — після броні місця або оплати консультації']]
+  ];
+  const CTA_AT = 807;           // «під відео дві кнопки»
+  const $ = id => document.getElementById(id);
+  const player = $('player'), poster = $('poster'), shield = $('shield'), pauseScr = $('pauseScr'), endScr = $('endScr');
+  const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  let yt = null, ready = false, dur = 942, wantPlay = false, started = false;
+  const SPEEDS = [1, 1.25, 1.5]; let spI = 0;
+  /* скільки подивились — піде в заявку */
+  const watched = new Set();
+  let maxT = 0;
+  const KEY = 'vl_vsl_t';
+  const saved = (() => { try { return +localStorage.getItem(KEY) || 0; } catch (e) { return 0; } })();
+  if (saved > 30 && saved < dur - 40) { $('resume').hidden = false; $('resume').textContent = '▶ Продовжити з ' + fmt(saved); }
+
+  /* конспект */
+  const chs = $('chs');
+  CH.forEach((c, i) => {
+    const li = document.createElement('li'); li.className = 'ch'; li.dataset.i = i;
+    li.innerHTML = '<button type="button" class="ch-h"><span class="ch-t">' + fmt(c[0]) + '</span><span class="ch-n"></span><span class="ch-pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg></span></button><ul></ul>';
+    li.querySelector('.ch-n').textContent = c[1];
+    c[2].forEach(p => { const x = document.createElement('li'); x.textContent = p; li.querySelector('ul').appendChild(x); });
+    li.querySelector('.ch-h').addEventListener('click', () => { seek(c[0]); play(); player.scrollIntoView({ block: 'center' }); });
+    chs.appendChild(li);
   });
+  const chAt = t => { let k = 0; CH.forEach((c, i) => { if (t >= c[0]) k = i; }); return k; };
+  $('konsDl').addEventListener('click', () => {
+    const txt = 'КОНСПЕКТ — «Як стати міжнародним логістом з нуля за 6 тижнів»\nVeronika Logistics · veronika-logistics.com/video/\n\n' +
+      CH.map(c => fmt(c[0]) + '  ' + c[1] + '\n' + c[2].map(p => '   • ' + p).join('\n')).join('\n\n') +
+      '\n\n——\nЗабронювати місце або записатися на консультацію: https://veronika-logistics.com/video/#konsult\n';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' }));
+    a.download = 'Конспект — Veronika Logistics.txt'; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  /* мітки розділів на смужці */
+  const drawMarks = () => { $('cMarks').innerHTML = CH.slice(1).map(c => '<i style="left:' + (c[0] / dur * 100).toFixed(2) + '%"></i>').join(''); };
+  drawMarks();
+
+  /* YouTube API вантажимо одразу, але тихо — плеєр під обкладинкою */
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player('yt', {
+      videoId: VID,
+      playerVars: { controls: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0, origin: location.origin },
+      events: {
+        onReady: () => { ready = true; const d = yt.getDuration(); if (d) { dur = d; drawMarks(); $('posterLen').textContent = fmt(d); } if (wantPlay) startPlay(); },
+        onStateChange: e => {
+          const S = YT.PlayerState;
+          if (e.data === S.PLAYING) { started = true; player.classList.add('on'); player.classList.remove('paused'); pauseScr.hidden = true; endScr.hidden = true; poster.hidden = true; try { yt.unloadModule('captions'); } catch (x) {} kick(); }
+          if (e.data === S.PAUSED) { player.classList.add('paused'); if (!scrubbing) { pauseScr.hidden = false; $('pauseCh').textContent = CH[chAt(yt.getCurrentTime())][1]; } }
+          if (e.data === S.ENDED) { player.classList.remove('on'); endScr.hidden = false; save(0); }
+        }
+      }
+    });
+  };
+  const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+
+  function startPlay() {
+    if (saved > 30 && !started && saved < dur - 40) yt.seekTo(saved, true);
+    yt.setPlaybackRate(SPEEDS[spI]);
+    yt.playVideo();
+    /* iPhone іноді не дає запустити звук з чужої кнопки — тоді показуємо кнопку YouTube один раз */
+    setTimeout(() => { if (!started) { poster.hidden = true; shield.style.pointerEvents = 'none'; } }, 1800);
+  }
+  function play() { if (ready) { if (!started) startPlay(); else yt.playVideo(); } else wantPlay = true; }
+  function pause() { ready && yt.pauseVideo(); }
+  function seek(t) { if (ready) yt.seekTo(t, true); else { wantPlay = true; } }
+  poster.addEventListener('click', () => { play(); window.fbq && fbq('trackCustom', 'VideoPlay', { content_name: 'vsl' }); });
+  pauseScr.addEventListener('click', play);
+  $('again').addEventListener('click', () => { seek(0); play(); });
+  $('cPP').addEventListener('click', () => (player.classList.contains('paused') ? play() : pause()));
+  shield.addEventListener('click', () => {
+    if (!ready || !started) return play();
+    /* перший дотик на телефоні — показати кнопки, другий — пауза */
+    if (player.classList.contains('idle') && matchMedia('(hover:none)').matches) return kick();
+    yt.getPlayerState() === YT.PlayerState.PLAYING ? pause() : play();
+  });
+  $('cSp').addEventListener('click', () => { spI = (spI + 1) % SPEEDS.length; $('cSp').textContent = String(SPEEDS[spI]).replace('.', ',') + '×'; ready && yt.setPlaybackRate(SPEEDS[spI]); kick(); });
+
+  /* смужка: натиснути або тягнути */
+  const cbar = $('cBar'); let scrubbing = false;
+  const barT = ev => { const r = cbar.getBoundingClientRect(); return Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)) * dur; };
+  cbar.addEventListener('pointerdown', ev => { scrubbing = true; cbar.setPointerCapture(ev.pointerId); $('cFill').style.width = (barT(ev) / dur * 100) + '%'; });
+  cbar.addEventListener('pointermove', ev => { if (scrubbing) { $('cFill').style.width = (barT(ev) / dur * 100) + '%'; $('cTime').textContent = fmt(barT(ev)) + ' / ' + fmt(dur); } });
+  cbar.addEventListener('pointerup', ev => { if (!scrubbing) return; scrubbing = false; seek(barT(ev)); kick(); });
+
+  /* на весь екран; на iPhone — розтягуємо на всю сторінку */
+  $('cFs').addEventListener('click', () => {
+    if (document.fullscreenElement || player.classList.contains('fake-fs')) {
+      document.fullscreenElement ? document.exitFullscreen() : player.classList.remove('fake-fs');
+    } else if (player.requestFullscreen) player.requestFullscreen().catch(() => player.classList.add('fake-fs'));
+    else player.classList.add('fake-fs');
+  });
+
+  /* кнопки ховаються, коли не чіпають */
+  let idleT = 0;
+  function kick() { player.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => { if (!player.classList.contains('paused')) player.classList.add('idle'); }, 2600); }
+  player.addEventListener('mousemove', kick);
+
+  /* щосекунди: час, розділ, збереження місця, підсвітка кнопок */
+  const nowCh = $('nowCh'); let lastCh = -1, lit = false;
+  const save = t => { try { localStorage.setItem(KEY, String(Math.floor(t))); } catch (e) {} };
+  setInterval(() => {
+    if (!ready || !started || scrubbing) return;
+    const t = yt.getCurrentTime() || 0;
+    $('cFill').style.width = (t / dur * 100) + '%';
+    $('cTime').textContent = fmt(t) + ' / ' + fmt(dur);
+    if (yt.getPlayerState() === YT.PlayerState.PLAYING) { watched.add(Math.floor(t)); if (t > maxT) maxT = t; if (Math.floor(t) % 5 === 0) save(t); }
+    const k = chAt(t);
+    if (k !== lastCh) {
+      lastCh = k;
+      nowCh.hidden = false; nowCh.querySelector('span').textContent = 'Зараз: ' + CH[k][1];
+      chs.querySelectorAll('.ch').forEach((el, i) => { el.classList.toggle('cur', i === k); if (i < k) el.classList.add('done'); });
+    }
+    if (!lit && t >= CTA_AT) { lit = true; $('two').classList.add('lit'); }
+  }, 500);
+
+  /* міні-плеєр: відео грає, а людина гортає до конспекту чи форми */
+  const pslot = $('pslot'); let miniOff = false;
+  $('miniX').addEventListener('click', e => { e.stopPropagation(); miniOff = true; player.classList.remove('mini'); pause(); });
+  new IntersectionObserver(([en]) => {
+    const playing = ready && started && yt.getPlayerState() === YT.PlayerState.PLAYING;
+    player.classList.toggle('mini', !en.isIntersecting && playing && !miniOff && !player.classList.contains('fake-fs'));
+  }, { threshold: .25 }).observe(pslot);
+  window.__vslWatched = () => ({ min: Math.round(watched.size / 60), max: fmt(maxT), dur: fmt(dur) });
 
   /* плавна поява */
   const items = document.querySelectorAll('.rv');
@@ -398,9 +643,9 @@ fbq('track','ViewContent',{content_name:'vsl'});
   }
 
   /* нижня панель: після відео, ховається біля форми */
-  const bar = document.getElementById('bar'), player = document.getElementById('player'), ks = document.getElementById('konsult');
+  const bar = document.getElementById('bar'), ks = document.getElementById('konsult');
   const onScroll = () => {
-    const past = player.getBoundingClientRect().bottom < 0;
+    const past = pslot.getBoundingClientRect().bottom < 0;
     const r = ks.getBoundingClientRect(), near = r.top < innerHeight && r.bottom > 0;
     bar.classList.toggle('show', past && !near);
   };
@@ -473,7 +718,8 @@ fbq('track','ViewContent',{content_name:'vsl'});
     const price = urgent ? CURG : CPLAN;
     const interest = (urgent ? 'Термінова консультація' : 'Консультація за записом') + ' (' + price + ' €' + PROMO + ')';
     const q = form.msg.value.trim();
-    const msg = '🎬 Зі сторінки VSL-відео\n' + (urgent ? '⚡ ТЕРМІНОВА консультація · ' : '💬 Запит на консультацію за записом · ') + price + ' €' + (CP ? ' (акція до 31.12)' : '') + ' · попереджено, що платна' + (q ? '\n\nПитання: ' + q : '') + GIFTS;
+    const W = window.__vslWatched ? window.__vslWatched() : null;
+    const msg = '🎬 Зі сторінки VSL-відео · ' + (W && W.min ? 'подивився(лась) ~' + W.min + ' хв, дійшов(ла) до ' + W.max + ' з ' + W.dur : 'відео ще не дивився(лась)') + '\n' + (urgent ? '⚡ ТЕРМІНОВА консультація · ' : '💬 Запит на консультацію за записом · ') + price + ' €' + (CP ? ' (акція до 31.12)' : '') + ' · попереджено, що платна' + (q ? '\n\nПитання: ' + q : '') + GIFTS;
     formErr.hidden = true;
     submitBtn.disabled = true;
     submitBtn.innerHTML = 'Надсилаю… <span class="arr"><span class="spin"></span></span>';
