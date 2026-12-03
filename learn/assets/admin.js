@@ -1,5 +1,5 @@
 /* ============================================================
-   Адмінка Вероніки: учениці, прогрес, перевірка домашніх
+   Адмінка Вероніки: учні, прогрес, перевірка домашніх
    ============================================================ */
 import { CONFIG } from './config.js';
 import { API } from './api.js';
@@ -30,7 +30,7 @@ const steps_w = n => plural(n, ['крок', 'кроки', 'кроків']);
 const dt = s => s ? new Date(s).toLocaleDateString('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '—';
 const dtm = s => s ? new Date(s).toLocaleString('uk-UA', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
 
-/* ---------------- учениці ---------------- */
+/* ---------------- учні ---------------- */
 const iso = d => d.toISOString().slice(0, 10);
 
 function accessChip(st) {
@@ -76,7 +76,7 @@ function drawStudents() {
             </select></label>
             <label class="field"><span>Доступ до</span><input name="access_until" type="date" value="${esc(st.access_until || '')}"><small>Порожньо = без обмежень</small></label>
           </div>
-          <label class="field"><span>Нотатка для себе</span><input name="note" value="${esc(st.note || '')}" placeholder="оплата, звідки прийшла…"></label>
+          <label class="field"><span>Нотатка для себе</span><input name="note" value="${esc(st.note || '')}" placeholder="оплата, звідки прийшов(ла)…"></label>
           <div class="ef-quick">
             <span>Продовжити:</span>
             <button type="button" class="btn-sm" data-add="30">+1 місяць</button>
@@ -97,7 +97,7 @@ function drawStudents() {
       </td></tr>`;
     }).join('')}</tbody>`;
 
-  /* розгорнути / згорнути картку учениці */
+  /* розгорнути / згорнути картку учня */
   document.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => {
     const row = document.querySelector('.st-edit[data-row="' + CSS.escape(b.dataset.edit) + '"]');
     const open = row.hidden;
@@ -146,7 +146,7 @@ function drawStudents() {
   document.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
     const email = b.dataset.del;
     const warn = 'Видалити ' + email + ' назавжди?\n\n' +
-      'Разом з ученицею зникнуть її прогрес і домашні.\n' +
+      'Разом з учнем зникнуть його прогрес і домашні.\n' +
       'Щоб просто закрити доступ — зніміть перемикач «Доступ відкрито».';
     if (!confirm(warn)) return;
     b.disabled = true;
@@ -154,7 +154,7 @@ function drawStudents() {
       await API.removeStudent(email);
       STUDENTS = await API.listStudents();
       drawStudents();
-      toast('Ученицю видалено');
+      toast('Учня видалено');
     } catch (e) { toast(e.message, true); b.disabled = false; }
   }));
 }
@@ -168,7 +168,7 @@ function drawHomework() {
   if (!HOMEWORK.length) {
     box.innerHTML = `<div class="empty">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
-      <h3>Поки що порожньо</h3><p>Тут зʼявляться домашні завдання, щойно учениці їх надішлють.</p></div>`;
+      <h3>Поки що порожньо</h3><p>Тут зʼявляться домашні завдання, щойно учні їх надішлють.</p></div>`;
     return;
   }
 
@@ -181,9 +181,9 @@ function drawHomework() {
         <b>${esc(st && st.full_name ? st.full_name : h.email)} · модуль ${esc(m ? m.num : h.module_id)} ${esc(m ? m.title : '')}</b>
         <span class="muted" style="font-size:13px;font-weight:600">${dtm(h.updated_at || h.created_at)}</span>
       </summary>
-      <div class="ans">${nl2br(h.answer)}${h.link ? `<p style="margin-top:14px"><a href="${esc(h.link)}" target="_blank" rel="noopener">Файл від учениці ↗</a></p>` : ''}</div>
+      <div class="ans">${nl2br(h.answer)}${h.link ? `<p style="margin-top:14px"><a href="${esc(h.link)}" target="_blank" rel="noopener">Файл від учня ↗</a></p>` : ''}</div>
       <form class="hwReview" data-email="${esc(h.email)}" data-mod="${esc(h.module_id)}" style="padding-bottom:20px">
-        <label class="field"><span>Коментар для учениці</span><textarea name="feedback" placeholder="Що вийшло добре, що виправити…">${esc(h.feedback || '')}</textarea></label>
+        <label class="field"><span>Коментар для учня</span><textarea name="feedback" placeholder="Що вийшло добре, що виправити…">${esc(h.feedback || '')}</textarea></label>
         <button class="btn-sm" type="submit">${h.status === 'reviewed' ? 'Оновити коментар' : 'Зберегти і позначити перевіреним'}</button>
       </form>
     </details>`;

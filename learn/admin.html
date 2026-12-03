@@ -44,31 +44,31 @@
 
     <div class="page-head">
       <span class="label green">Тільки для Вероніки</span>
-      <h1>Учениці та <em>їхній прогрес</em></h1>
-      <p class="lead">Додайте пошту — і учениця зможе увійти в кабінет. Пароль не потрібен: вона отримує посилання для входу на цю ж пошту.</p>
+      <h1>Учні та <em>їхній прогрес</em></h1>
+      <p class="lead">Додайте пошту — і учень зможе увійти в кабінет. Пароль не потрібен: посилання для входу прийде на цю ж пошту.</p>
     </div>
 
     <div class="adm-grid" id="students">
 
       <div class="card">
-        <h3>Додати ученицю</h3>
+        <h3>Додати учня</h3>
         <p style="margin-bottom:20px">Доступ відкривається одразу після збереження.</p>
         <div class="msg err" id="addErr"></div>
-        <div class="msg ok" id="addOk">Ученицю додано. Можна надсилати їй посилання на кабінет.</div>
+        <div class="msg ok" id="addOk">Учня додано. Можна надсилати посилання на кабінет.</div>
         <form id="addForm" novalidate>
           <label class="field"><span>Пошта *</span><input name="email" type="email" required placeholder="student@email.com"></label>
-          <label class="field"><span>Імʼя та прізвище</span><input name="full_name" placeholder="Олена Ковальчук"></label>
+          <label class="field"><span>Імʼя та прізвище</span><input name="full_name" placeholder="Олена Ковальчук / Андрій Мельник"></label>
           <label class="field"><span>Потік / група</span><input name="flow" placeholder="Потік 3"></label>
           <label class="field"><span>Тариф</span><select name="plan">
             <option value="support">Зі зворотним звʼязком — з перевіркою домашніх</option>
             <option value="self">Самостійний — без перевірки домашніх</option>
           </select></label>
           <label class="field"><span>Доступ до дати</span><input name="access_until" type="date"><small>Порожньо = без обмежень</small></label>
-          <label class="field"><span>Нотатка для себе</span><input name="note" placeholder="оплата, звідки прийшла…"></label>
-          <button class="btn btn-green" type="submit" style="width:100%">Додати ученицю <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
+          <label class="field"><span>Нотатка для себе</span><input name="note" placeholder="оплата, звідки прийшов(ла)…"></label>
+          <button class="btn btn-green" type="submit" style="width:100%">Додати учня <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
         </form>
         <div class="copy-row">
-          <span class="muted" style="font-size:13.5px">Посилання для учениць:</span>
+          <span class="muted" style="font-size:13.5px">Посилання для учнів:</span>
           <code class="inline" id="loginUrl"></code>
           <button class="btn-sm" id="copyUrl">Копіювати</button>
         </div>
@@ -76,7 +76,7 @@
 
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px">
-          <h3 style="margin:0">Список учениць</h3>
+          <h3 style="margin:0">Список учнів</h3>
           <span class="chip" id="cnt"><i></i>—</span>
         </div>
         <div class="tbl-wrap"><table class="tbl" id="stTbl"></table></div>
