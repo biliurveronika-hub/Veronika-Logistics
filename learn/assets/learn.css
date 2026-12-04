@@ -202,6 +202,9 @@ h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1.05}
 .mod.intro{background:var(--powder);border-color:var(--powder)}
 .mod.intro .num b{color:var(--steel-d)}
 .mod.done{background:#EAF6EC;border-color:#C6E7CE}
+.mod.locked{opacity:.55;cursor:default}
+.mod.locked:hover{transform:none;background:var(--paper);border-color:var(--line)}
+.mod.locked .num b{color:var(--muted)}
 .mod.done .num b{color:var(--olive)}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;background:#fff;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .chip i{width:7px;height:7px;border-radius:50%;background:currentColor;font-style:normal}

@@ -3,7 +3,12 @@
    ============================================================ */
 import { CONFIG } from './config.js';
 import { API } from './api.js';
-import { COURSE, STEPS, moduleById, PLANS, planOf } from './course.js';
+import { COURSE, STEPS, moduleById, PLANS, planOf, lastOpenModule } from './course.js';
+
+/* варіанти «Відкриті модулі»: увесь курс або до певного модуля */
+const openOptions = cur => '<option value="">Увесь курс</option>' +
+  COURSE.modules.slice(0, -1).map((m, i) =>
+    `<option value="${m.id}"${cur === m.id ? ' selected' : ''}>${i === 0 ? 'Тільки вступ' : `Модулі ${COURSE.modules[0].num}–${m.num}`} (до «${m.title.replace(/[<>"&]/g, '')}»)</option>`).join('');
 
 const boot = document.getElementById('boot');
 const menu = document.getElementById('menu');
@@ -51,14 +56,14 @@ function drawStudents() {
   document.getElementById('cnt').innerHTML = `<i></i>${STUDENTS.length} у списку`;
 
   document.getElementById('stTbl').innerHTML = `
-    <thead><tr><th>Учениця</th><th>Тариф</th><th style="min-width:140px">Прогрес</th><th>Доступ</th><th></th></tr></thead>
+    <thead><tr><th>Учень</th><th>Тариф</th><th style="min-width:140px">Прогрес</th><th>Доступ</th><th></th></tr></thead>
     <tbody>${STUDENTS.map(st => {
       const done = byMail[st.email] || 0;
       const pct = total ? Math.round(done / total * 100) : 0;
       const pl = planOf(st.plan);
       return `<tr class="st-row${st.active === false ? ' off' : ''}">
         <td><b>${esc(st.full_name || '—')}</b><small>${esc(st.email)}${st.is_admin ? ' · викладач' : ''}${st.flow ? ' · ' + esc(st.flow) : ''}</small></td>
-        <td><span class="chip${pl.feedback ? ' going' : ''}"><i></i>${esc(pl.title)}</span></td>
+        <td><span class="chip${pl.feedback ? ' going' : ''}"><i></i>${esc(pl.title)}</span>${lastOpenModule(st) ? `<small>🔒 відкрито ${esc(COURSE.modules[0].num)}–${esc(lastOpenModule(st).num)}</small>` : ''}</td>
         <td>
           <div class="bar${pct === 100 ? ' full' : ''}"><i style="width:${pct}%"></i></div>
           <small>${pct}% · ${done} з ${total} ${steps_w(total)}</small>
@@ -75,6 +80,7 @@ function drawStudents() {
               ${Object.values(PLANS).map(pp => `<option value="${pp.id}"${st.plan === pp.id ? ' selected' : ''}>${pp.title} — ${pp.short}</option>`).join('')}
             </select></label>
             <label class="field"><span>Доступ до</span><input name="access_until" type="date" value="${esc(st.access_until || '')}"><small>Порожньо = без обмежень</small></label>
+            <label class="field"><span>Відкриті модулі</span><select name="open_upto">${openOptions(st.open_upto || '')}</select><small>Напр., оплачено половину — до модуля 04</small></label>
           </div>
           <label class="field"><span>Нотатка для себе</span><input name="note" value="${esc(st.note || '')}" placeholder="оплата, звідки прийшов(ла)…"></label>
           <div class="ef-quick">
@@ -128,14 +134,18 @@ function drawStudents() {
     const btn = f.querySelector('button[type=submit]');
     btn.disabled = true;
     try {
-      await API.updateStudent(f.dataset.email, {
+      const cur = STUDENTS.find(x => x.email === f.dataset.email) || {};
+      const patch = {
         full_name: f.full_name.value.trim() || null,
         flow: f.flow.value.trim() || null,
         plan: f.plan.value,
         access_until: f.access_until.value || null,
         note: f.note.value.trim() || null,
         active: f.active.checked
-      });
+      };
+      /* поле шлемо, лише якщо воно щось змінює — так адмінка працює і до оновлення бази */
+      if (f.open_upto.value || 'open_upto' in cur) patch.open_upto = f.open_upto.value || null;
+      await API.updateStudent(f.dataset.email, patch);
       STUDENTS = await API.listStudents();
       drawStudents();
       toast('Збережено');
@@ -242,6 +252,7 @@ function toast(text, bad) {
   });
 
   const form = document.getElementById('addForm');
+  form.open_upto.innerHTML = openOptions('');
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const err = document.getElementById('addErr'), ok = document.getElementById('addOk');
@@ -254,7 +265,8 @@ function toast(text, bad) {
         flow: form.flow.value.trim(),
         plan: form.plan.value,
         note: form.note.value.trim(),
-        access_until: form.access_until.value || null
+        access_until: form.access_until.value || null,
+        open_upto: form.open_upto.value || null
       });
       form.reset();
       ok.classList.add('show');

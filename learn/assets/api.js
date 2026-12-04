@@ -199,6 +199,7 @@ export const API = {
       note: st.note || null,
       is_admin: !!st.is_admin
     };
+    if (st.open_upto) row.open_upto = st.open_upto;   /* частковий доступ до модулів */
     if (IS_DEMO) {
       const all = demoStudents();
       if (all.some(x => x.email === row.email)) throw new Error('Така пошта вже є в списку.');
@@ -212,7 +213,7 @@ export const API = {
 
   /* змінити тариф, строк доступу, імʼя, відкрити або закрити доступ */
   async updateStudent(email, patch) {
-    const allowed = ['full_name', 'flow', 'access_until', 'plan', 'active', 'note'];
+    const allowed = ['full_name', 'flow', 'access_until', 'plan', 'active', 'note', 'open_upto'];
     const row = {};
     allowed.forEach(k => { if (k in patch) row[k] = patch[k]; });
     if (!Object.keys(row).length) return;

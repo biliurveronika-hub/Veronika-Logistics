@@ -3,7 +3,7 @@
    ============================================================ */
 import { CONFIG } from './config.js';
 import { API } from './api.js';
-import { COURSE, STEPS, moduleById, planOf } from './course.js';
+import { COURSE, STEPS, moduleById, planOf, isModuleOpen, lastOpenModule } from './course.js';
 
 const view   = document.getElementById('view');
 const boot   = document.getElementById('boot');
@@ -48,6 +48,7 @@ function steps(m) {
     s.key === 'deck'  ? !!m.deck  :
     !!m.homework);
 }
+const isOpen = m => isModuleOpen(USER, m);
 const key = (m, s) => m.id + ':' + s;
 const stepDone = (m, s) => !!PROG[key(m, s)];
 function modStat(m) {
@@ -76,7 +77,9 @@ function renderHome() {
   const doneMods = COURSE.modules.filter(m => modStat(m).full).length;
   const hwSent = Object.keys(HW).length;
   const hwOk = Object.values(HW).filter(h => h.status === 'reviewed').length;
-  const next = COURSE.modules.find(m => !modStat(m).full) || COURSE.modules[0];
+  const opened = COURSE.modules.filter(isOpen);
+  const lastOpen = lastOpenModule(USER);
+  const next = opened.find(m => !modStat(m).full) || opened[opened.length - 1] || COURSE.modules[0];
 
   view.innerHTML = `
   <section class="page">
@@ -87,6 +90,7 @@ function renderHome() {
         ${acc.till
           ? `<span class="chip${acc.days <= 7 ? ' soon' : ''}"><i></i>Доступ до ${dateUA(USER.access_until)}${acc.days <= 14 ? ` · ${acc.days} ${days_w(acc.days)}` : ''}</span>`
           : '<span class="chip"><i></i>Доступ без обмежень</span>'}
+        ${lastOpen ? `<span class="chip soon"><i></i>Відкрито модулі ${esc(COURSE.modules[0].num)}–${esc(lastOpen.num)}</span>` : ''}
       </div>
       <h1>Вітаю, <em>${esc(firstName(USER))}</em></h1>
       <p class="lead">${o.pct === 0
@@ -195,6 +199,13 @@ async function bindPassword() {
 }
 
 function cardMod(m) {
+  if (!isOpen(m)) return `
+  <div class="mod locked" aria-disabled="true">
+    <div class="num"><b>${esc(m.num)}</b><span class="chip soon"><i></i>🔒 Закрито</span></div>
+    <h3>${esc(m.title)}</h3>
+    <p>${esc(m.lead)}</p>
+    <div class="mod-foot"><span>Відкриється після оплати другої частини курсу</span></div>
+  </div>`;
   const s = modStat(m);
   const soon = !m.video && !m.deck;
   const chip = s.full
@@ -220,6 +231,18 @@ function cardMod(m) {
 function renderModule(id) {
   const m = moduleById(id);
   if (!m) return renderHome();
+  if (!isOpen(m)) {
+    view.innerHTML = `<section class="page"><div class="empty">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h3>Модуль ${esc(m.num)} поки закритий</h3>
+      <p>Він відкриється після оплати другої частини курсу.<br>Напишіть Вероніці — і вона відкриє доступ. Ваш прогрес збережеться.</p>
+      <p style="margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <a href="#/" class="btn-sm">← До програми</a>
+        <a href="https://www.instagram.com/veronika_logistics/" target="_blank" rel="noopener" class="btn-sm">Написати Вероніці ↗</a>
+      </p>
+    </div></section>`;
+    return;
+  }
   const idx = COURSE.modules.indexOf(m);
   const prev = COURSE.modules[idx - 1], next = COURSE.modules[idx + 1];
   const s = modStat(m);
@@ -583,7 +606,7 @@ function bindHwForm(m) {
    ЕКРАН: МОЇ ДОМАШНІ
    ============================================================ */
 function renderHomework() {
-  const rows = COURSE.modules.filter(m => m.homework).map(m => ({ m, hw: HW[m.id] }));
+  const rows = COURSE.modules.filter(m => m.homework && isOpen(m)).map(m => ({ m, hw: HW[m.id] }));
   const sent = rows.filter(r => r.hw).length;
 
   view.innerHTML = `
@@ -618,9 +641,10 @@ function renderHomework() {
    ЕКРАН: МАТЕРІАЛИ
    ============================================================ */
 function renderMaterials() {
-  const decks = COURSE.modules.filter(m => m.deck);
-  const files = COURSE.modules.flatMap(m => (m.files || []).map(f => ({ ...f, m })));
-  const links = COURSE.modules.flatMap(m => (m.links || []).map(l => ({ ...l, m })));
+  const mods  = COURSE.modules.filter(isOpen);
+  const decks = mods.filter(m => m.deck);
+  const files = mods.flatMap(m => (m.files || []).map(f => ({ ...f, m })));
+  const links = mods.flatMap(m => (m.links || []).map(l => ({ ...l, m })));
 
   view.innerHTML = `
   <section class="page">

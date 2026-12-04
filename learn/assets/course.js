@@ -329,9 +329,18 @@ export const STEPS = [
 export const TOTAL_STEPS = COURSE.modules.length * STEPS.length;
 export const moduleById = id => COURSE.modules.find(m => m.id === id);
 
+/* Частковий доступ: open_upto — id останнього відкритого модуля.
+   Порожньо = відкрито весь курс (напр., якщо оплачено лише половину — '04'). */
+export const lastOpenModule = u =>
+  (u && u.open_upto && !u.is_admin) ? moduleById(u.open_upto) || null : null;
+export const isModuleOpen = (u, m) => {
+  const last = lastOpenModule(u);
+  return !last || COURSE.modules.indexOf(m) <= COURSE.modules.indexOf(last);
+};
+
 /* ============================================================
    ТАРИФИ
-   self    — учениця вчиться сама, домашні відмічає для себе
+   self    — учень вчиться сам, домашні відмічає для себе
    support — домашні йдуть Вероніці на перевірку з коментарем
    ============================================================ */
 export const PLANS = {

@@ -21,6 +21,8 @@ create table if not exists public.students (
 alter table public.students add column if not exists plan   text    not null default 'support';
 alter table public.students add column if not exists active boolean not null default true;
 alter table public.students add column if not exists note   text;
+-- частковий доступ: id останнього відкритого модуля ('04' = відкрито 00–04); порожньо = увесь курс
+alter table public.students add column if not exists open_upto text;
 
 alter table public.students drop constraint if exists students_plan_check;
 alter table public.students add  constraint students_plan_check check (plan in ('self', 'support'));
