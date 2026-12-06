@@ -504,11 +504,15 @@ a{color:var(--blue)}
       }
       saveNote('показали ' + shown + ' · номер уже залишав(ла) в квізі');
       track('Lead', { content_name: 'kviz_nomer' });
+      /* Instagram — воронка в Direct (ManyChat «Сайт IG · Заявка на навчання»); у вбудованому браузері Instagram ig.me не відкривається — там профіль */
+      const IG_URL = /Instagram/i.test(navigator.userAgent) ? 'https://www.instagram.com/veronika_logistics/' : 'https://ig.me/m/veronika_logistics?ref=w64669378';
       stage.querySelector('#askCard').innerHTML = `<div class="big" style="text-align:center;font-size:40px">✅</div>
         <h2 style="text-align:center">${esc(name.split(' ')[0])}, дякую!</h2>
         <p class="sub" style="text-align:center">Я напишу вам ${ct === 'call' ? 'або подзвоню ' : ''}на ${esc(phone)} найближчим часом. Або напишіть мені напряму — відкриваємо Telegram.</p>
-        <a class="btn" href="https://t.me/veronika_logistics_bot?start=w64668485" target="_blank" rel="noopener" style="background:#229ED9">Перейти в Telegram</a>`;
-      setTimeout(() => { location.href = 'https://t.me/veronika_logistics_bot?start=w64668485'; }, 4000);
+        <a class="btn" href="https://t.me/veronika_logistics_bot?start=w64668485" target="_blank" rel="noopener" style="background:#229ED9">Перейти в Telegram</a>
+        <a class="btn" id="askIg" href="${IG_URL}" target="_blank" rel="noopener" style="margin-top:10px;background:transparent;color:inherit;border:1.5px solid currentColor">Або в Instagram ↗</a>`;
+      const toTg = setTimeout(() => { location.href = 'https://t.me/veronika_logistics_bot?start=w64668485'; }, 4000);
+      stage.querySelector('#askIg').onclick = () => clearTimeout(toTg);
     });
   }
 
