@@ -751,7 +751,14 @@ fbq('track','ViewContent',{content_name:'vsl'});
       tgA.href = tgUrl; tgA.target = '_blank'; tgA.rel = 'noopener'; tgA.className = 'btn btn-dark'; tgA.style.marginTop = '14px';
       tgA.textContent = 'Перейти в Telegram';
       okHint.after(tgA);
-      setTimeout(() => { location.href = tgUrl; }, 4000);
+      /* або в Instagram — воронка в Direct (ManyChat «Сайт IG · …»); у вбудованому браузері Instagram ig.me не відкривається — там профіль */
+      const igA = document.createElement('a');
+      igA.href = /Instagram/i.test(navigator.userAgent) ? 'https://www.instagram.com/veronika_logistics/' : 'https://ig.me/m/veronika_logistics?ref=' + (urgent ? 'w64669384' : 'w64669385');
+      igA.target = '_blank'; igA.rel = 'noopener'; igA.className = 'btn btn-light'; igA.style.marginTop = '10px'; igA.style.paddingRight = '24px';
+      igA.textContent = 'Або в Instagram ↗';
+      tgA.after(igA);
+      const toTg = setTimeout(() => { location.href = tgUrl; }, 4000);
+      igA.onclick = () => clearTimeout(toTg);
       form.classList.add('sent');
       window.fbq && fbq('track', 'Lead', { content_name: 'konsultaciya-vsl' });
       form.scrollIntoView({ block: 'center' });
