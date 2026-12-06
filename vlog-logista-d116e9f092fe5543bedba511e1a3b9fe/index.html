@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Влог логіста — зйомка для YouTube | Veronika Logistics</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#EEF2F5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F5; --paper:#F8FAFC; --white:#fff;
+  --ink:#14232E; --muted:#546473; --line:rgba(20,35,46,.12);
+  --forest:#244A5E; --forest-d:#17313F;
+  --blue:#3E6E91; --sky-l:#CFE0EF; --ice:#E3ECF4; --sage:#E7EBD6; --sage-d:#5E6A36; --amber:#F8E8CF; --amber-d:#8A5410;
+  --ios:#34C759; --r:22px; --wrap:720px;
+  --serif:'Playfair Display',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:60px}
+button{font:inherit;color:inherit}
+em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.hero{padding:32px 0 6px}
+.label{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 9px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.label::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.hero h1{font-size:clamp(30px,7.4vw,44px);margin:14px 0 10px}
+.hero h1 em{color:var(--blue)}
+.hero p{color:var(--muted);font-size:16px}
+.prog{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;margin-top:20px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 16px}
+.prog .track{flex:1;height:8px;border-radius:99px;background:var(--ice);overflow:hidden}
+.prog .track i{display:block;height:100%;width:0;background:var(--ios);border-radius:99px;transition:width .4s}
+.prog b{font-size:13px;font-weight:800;color:var(--forest);white-space:nowrap}
+.prog .btn{padding:8px 14px;font-size:13px}
+.note{margin-top:14px;background:var(--forest-d);color:#fff;border-radius:var(--r);padding:16px 18px;display:grid;gap:10px}
+.note b{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sky-l)}
+.note li{list-style:none;color:#DCE6EE;font-size:15px;display:grid;grid-template-columns:22px 1fr;gap:6px}
+.note li::before{content:"·";color:var(--sky-l);font-weight:800;font-size:20px;line-height:1.1}
+.blk{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:18px;display:grid;gap:12px;transition:background .3s,border-color .3s}
+.blk.done{background:#F1F8F2;border-color:rgba(52,199,89,.45)}
+.blk h2{font-size:21px}
+.blk h2 small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.hook{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:12px 14px;font-size:17px;font-weight:600}
+.hook b{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.qs{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.qs b{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.qs li{list-style:none;display:grid;grid-template-columns:20px 1fr;gap:6px;padding:3px 0;font-size:15.5px}
+.qs li::before{content:"—";color:var(--blue);font-weight:800}
+.box{border-radius:14px;padding:10px 14px;font-size:14.5px}
+.box b{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.ins{background:var(--sage)} .ins b{color:var(--sage-d)}
+.dec{background:var(--amber)} .dec b{color:var(--amber-d)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:0;cursor:pointer;background:var(--forest-d);color:#fff;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:var(--white);color:var(--forest-d);border:1px solid var(--line)}
+.blk.done .done-btn{background:var(--ios)}
+.ft{margin-top:40px;color:var(--muted);font-size:13.5px}
+.pr{position:fixed;inset:0;z-index:20;background:#0E1A22;color:#fff;overflow-y:auto;display:none;padding:0 0 80px}
+.pr.on{display:block}
+.pr-bar{position:sticky;top:0;display:flex;gap:8px;justify-content:space-between;align-items:center;padding:12px 16px;background:#0E1A22;border-bottom:1px solid rgba(255,255,255,.12)}
+.pr-bar .btn{background:#fff;color:#0E1A22;padding:8px 14px;font-size:13px}
+.pr-bar .sz{display:flex;gap:6px}
+.pr-in{max-width:760px;margin:0 auto;padding:10px 20px}
+.pr h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sky-l);margin:34px 0 10px}
+.pr p{font-size:var(--pf,28px);line-height:1.4;font-weight:600;margin:0 0 14px}
+.pr ul{margin:0 0 10px}
+.pr li{list-style:none;font-size:calc(var(--pf,28px) * .68);line-height:1.4;color:#B9C9D6;padding:3px 0}
+.pr li::before{content:"— "}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="label">YouTube · влог</span>
+    <h1>Один день <em>логіста</em>: що відбувається за столом</h1>
+    <p>Це не сценарій, а план розмови. У кожному блоці є перша фраза і питання-підказки. Розповідай своїми словами, як подрузі. Усього 15–20 хвилин.</p>
+    <div class="prog"><div class="track"><i id="bar"></i></div><b id="cnt">0 / 0</b><button class="btn" id="openPr">Підказки ⤢</button></div>
+  </header>
+
+  <div class="note">
+    <b>Перед зйомкою</b>
+    <ul>
+      <li>Знімаємо горизонтально (16:9), бо це YouTube.</li>
+      <li>Кожну історію починай із першої фрази блоку: так її можна дивитися окремо.</li>
+      <li>Розповідай, що сталося і чим це обернулося. Покрокову схему «як робити» не даємо, вона є в курсі.</li>
+      <li>Без реальних назв фірм, номерів машин і телефонів. Без цифр заробітку.</li>
+      <li>Не вийшло з першого разу? Просто повтори фразу, зайве виріжемо.</li>
+    </ul>
+  </div>
+
+  <main id="list"></main>
+
+  <p class="ft">Познач блок «Готово», коли записала його. Позначки зберігаються в цьому браузері.</p>
+</div>
+
+<div class="pr" id="pr">
+  <div class="pr-bar">
+    <button class="btn" id="closePr">✕ Закрити</button>
+    <div class="sz"><button class="btn" data-sz="-1">A−</button><button class="btn" data-sz="1">A+</button></div>
+  </div>
+  <div class="pr-in" id="prIn"></div>
+</div>
+
+<script>
+const BLOCKS=[
+ {t:"Вступ",len:"30–40 с",
+  hook:"Я логіст-експедитор, працюю в Польщі з міжнародними перевезеннями. Сьогодні покажу, як насправді виглядає мій робочий день — і що в ньому може піти не так.",
+  qs:["Коротко: чим займається логіст-експедитор, однією-двома фразами","Чому вирішила показати свій день"]},
+ {t:"Ранок логіста",len:"2–3 хв",
+  hook:"Ранок логіста починається не з кави, а з одного питання: де зараз мої машини?",
+  qs:["О котрій починається твій день?","Що перевіряєш першим (машини в дорозі, повідомлення за ніч)?","Скільки перевезень зазвичай ведеш одночасно?","Що найчастіше «прилітає» зранку?"]},
+ {t:"Історія: запізнення на завантаження",len:"2–3 хв",
+  hook:"Водій запізнюється на завантаження — і це вже не тільки його проблема. Розповім, як це було в мене.",
+  qs:["Коли це сталося і що за вантаж (без назв)?","Що сказав склад або замовник?","Що ти робила в ці години?","Чим усе закінчилося?","Висновок одним реченням"]},
+ {t:"Історія: підозрілий вантаж на біржі",len:"2–3 хв",
+  hook:"Найкрасивіший вантаж на біржі іноді найнебезпечніший. Ось випадок із моєї практики.",
+  qs:["Що виглядало занадто добре?","Що тебе насторожило?","Чим закінчилося?","Чому новачки на таке ведуться?"],
+  warn:"Розповідаємо, що насторожило в цьому випадку. Як саме перевіряти замовника, не пояснюємо: це з курсу."},
+ {t:"Історія: моя помилка",len:"2–3 хв",
+  hook:"Розкажу про помилку, яку я зробила як логіст. Її роблять майже всі на старті.",
+  qs:["Що саме сталося?","Що ти тоді відчувала?","Як виправила ситуацію?","Чого це навчило?"]},
+ {t:"Фрази, які логіст не хоче чути",len:"2–3 хв",
+  hook:"Ось фрази, після яких у логіста починається «веселий» день.",
+  qs:["Назви 3–5 фраз, і після кожної коротко поясни, що за нею стоїть","Якщо треба ідеї: «Водій не поїде», «Вантаж ще не готовий», «Заплатимо через 90 днів», «А можна ще одну палету?», «Машина зламалася»"]},
+ {t:"Вечір: коли закінчується день",len:"1–2 хв",
+  hook:"Коли насправді закінчується робочий день логіста? Чесно — не тоді, коли закриваєш ноутбук.",
+  qs:["Чи вдається відключитися ввечері?","Що в цій роботі тобі подобається найбільше?"]},
+ {t:"Кому підходить ця професія",len:"1–2 хв",
+  hook:"То кому логістика підходить, а кому краще в неї не йти?",
+  qs:["3 риси, які потрібні логісту","Кому ця робота точно не підійде"]},
+ {t:"Фінал",len:"20 с",
+  hook:"Для YouTube: «Якщо хочете зрозуміти, чи підходить вам логістика, — безкоштовний урок за посиланням в описі під відео».",
+  qs:["Для Instagram окремо: «Напишіть у коментарях слово „слот“, і я надішлю вам безкоштовний урок»","Запиши обидві фрази, кожну окремо"]}
+];
+const KEY="vl_vlog_done_v1";
+let done={}; try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const list=document.getElementById("list");
+list.innerHTML=BLOCKS.map((b,i)=>`
+ <section class="blk${done[i]?" done":""}" data-i="${i}">
+  <h2><small>Блок ${i+1} · ${b.len}</small>${esc(b.t)}</h2>
+  <div class="hook"><b>Перша фраза</b>${esc(b.hook)}</div>
+  <div class="qs"><b>Про що розповісти</b><ul>${b.qs.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div>
+  ${b.warn?`<div class="box dec"><b>Обережно</b>${esc(b.warn)}</div>`:""}
+  <div class="acts"><button class="btn ghost done-btn" data-i="${i}">${done[i]?"✓ Готово":"Готово"}</button></div>
+ </section>`).join("");
+function prog(){const n=BLOCKS.filter((_,i)=>done[i]).length;document.getElementById("cnt").textContent=n+" / "+BLOCKS.length;document.getElementById("bar").style.width=(n/BLOCKS.length*100)+"%"}
+list.addEventListener("click",e=>{const b=e.target.closest(".done-btn");if(!b)return;const i=b.dataset.i;done[i]=!done[i];localStorage.setItem(KEY,JSON.stringify(done));const s=b.closest(".blk");s.classList.toggle("done",!!done[i]);b.textContent=done[i]?"✓ Готово":"Готово";b.classList.toggle("ghost",!done[i]);prog()});
+document.querySelectorAll(".done-btn").forEach(b=>{if(done[b.dataset.i])b.classList.remove("ghost")});
+prog();
+const pr=document.getElementById("pr");
+document.getElementById("prIn").innerHTML=BLOCKS.map((b,i)=>`<h3>${i+1}. ${esc(b.t)}</h3><p>${esc(b.hook)}</p><ul>${b.qs.map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`).join("");
+let pf=+(localStorage.getItem("vl_vlog_pf")||28);pr.style.setProperty("--pf",pf+"px");
+document.getElementById("openPr").onclick=()=>{pr.classList.add("on");document.body.style.overflow="hidden"};
+document.getElementById("closePr").onclick=()=>{pr.classList.remove("on");document.body.style.overflow=""};
+document.querySelectorAll("[data-sz]").forEach(b=>b.onclick=()=>{pf=Math.min(48,Math.max(18,pf+2*b.dataset.sz));pr.style.setProperty("--pf",pf+"px");localStorage.setItem("vl_vlog_pf",pf)});
+</script>
+</body>
+</html>
