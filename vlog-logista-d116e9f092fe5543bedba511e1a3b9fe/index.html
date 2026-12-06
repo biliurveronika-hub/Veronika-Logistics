@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Влог логіста — зйомка для YouTube | Veronika Logistics</title>
+<title>Влог: як я стала логістом | Veronika Logistics</title>
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -51,6 +51,9 @@ h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.15}
 .qs b{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .qs li{list-style:none;display:grid;grid-template-columns:20px 1fr;gap:6px;padding:3px 0;font-size:15.5px}
 .qs li::before{content:"—";color:var(--blue);font-weight:800}
+.qs li.q{cursor:pointer;border-radius:10px;padding:8px 6px;margin:0 -6px;transition:background .2s}
+.qs li.q.on{background:#E3F5E7;color:#1F5A2E}
+.qs li.q.on::before{content:"✓";color:var(--ios)}
 .box{border-radius:14px;padding:10px 14px;font-size:14.5px}
 .box b{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
 .ins{background:var(--sage)} .ins b{color:var(--sage-d)}
@@ -69,7 +72,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.15}
 .pr h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sky-l);margin:34px 0 10px}
 .pr p{font-size:var(--pf,28px);line-height:1.4;font-weight:600;margin:0 0 14px}
 .pr ul{margin:0 0 10px}
-.pr li{list-style:none;font-size:calc(var(--pf,28px) * .68);line-height:1.4;color:#B9C9D6;padding:3px 0}
+.pr li{list-style:none;font-size:var(--pf,28px);line-height:1.35;font-weight:600;color:#fff;padding:8px 0}
 .pr li::before{content:"— "}
 </style>
 </head>
@@ -77,25 +80,24 @@ h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.15}
 <div class="wrap">
   <header class="hero">
     <span class="label">YouTube · влог</span>
-    <h1>Один день <em>логіста</em>: що відбувається за столом</h1>
-    <p>Це не сценарій, а план розмови. У кожному блоці є перша фраза і питання-підказки. Розповідай своїми словами, як подрузі. Усього 15–20 хвилин.</p>
-    <div class="prog"><div class="track"><i id="bar"></i></div><b id="cnt">0 / 0</b><button class="btn" id="openPr">Підказки ⤢</button></div>
+    <h1>Влог: як я стала <em>логістом</em></h1>
+    <p>Тут немає сценарію. Просто розповідай, як є, своїми словами. Нижче ідеї, про що можна поговорити і що зняти. Бери те, що відгукується, решту пропускай.</p>
+    <div class="prog"><div class="track"><i id="bar"></i></div><b id="cnt">0 / 0</b><button class="btn" id="openPr">Питання ⤢</button></div>
   </header>
 
   <div class="note">
-    <b>Перед зйомкою</b>
+    <b>Коротко</b>
     <ul>
       <li>Знімаємо горизонтально (16:9), бо це YouTube.</li>
-      <li>Кожну історію починай із першої фрази блоку: так її можна дивитися окремо.</li>
-      <li>Розповідай, що сталося і чим це обернулося. Покрокову схему «як робити» не даємо, вона є в курсі.</li>
-      <li>Без реальних назв фірм, номерів машин і телефонів. Без цифр заробітку.</li>
-      <li>Не вийшло з першого разу? Просто повтори фразу, зайве виріжемо.</li>
+      <li>Кожну історію починай так, щоб її було зрозуміло й окремо: «Одного разу водій…», «Мій перший вантаж…».</li>
+      <li>Без справжніх назв фірм, номерів машин і без цифр заробітку.</li>
+      <li>Не вийшло з першого разу? Просто почни фразу заново.</li>
     </ul>
   </div>
 
   <main id="list"></main>
 
-  <p class="ft">Познач блок «Готово», коли записала його. Позначки зберігаються в цьому браузері.</p>
+  <p class="ft">Натисни на питання, коли відповіла на нього: воно стане зеленим. Позначки зберігаються в цьому браузері.</p>
 </div>
 
 <div class="pr" id="pr">
@@ -107,54 +109,57 @@ h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.15}
 </div>
 
 <script>
-const BLOCKS=[
- {t:"Вступ",len:"30–40 с",
-  hook:"Я логіст-експедитор, працюю в Польщі з міжнародними перевезеннями. Сьогодні покажу, як насправді виглядає мій робочий день — і що в ньому може піти не так.",
-  qs:["Коротко: чим займається логіст-експедитор, однією-двома фразами","Чому вирішила показати свій день"]},
- {t:"Ранок логіста",len:"2–3 хв",
-  hook:"Ранок логіста починається не з кави, а з одного питання: де зараз мої машини?",
-  qs:["О котрій починається твій день?","Що перевіряєш першим (машини в дорозі, повідомлення за ніч)?","Скільки перевезень зазвичай ведеш одночасно?","Що найчастіше «прилітає» зранку?"]},
- {t:"Історія: запізнення на завантаження",len:"2–3 хв",
-  hook:"Водій запізнюється на завантаження — і це вже не тільки його проблема. Розповім, як це було в мене.",
-  qs:["Коли це сталося і що за вантаж (без назв)?","Що сказав склад або замовник?","Що ти робила в ці години?","Чим усе закінчилося?","Висновок одним реченням"]},
- {t:"Історія: підозрілий вантаж на біржі",len:"2–3 хв",
-  hook:"Найкрасивіший вантаж на біржі іноді найнебезпечніший. Ось випадок із моєї практики.",
-  qs:["Що виглядало занадто добре?","Що тебе насторожило?","Чим закінчилося?","Чому новачки на таке ведуться?"],
-  warn:"Розповідаємо, що насторожило в цьому випадку. Як саме перевіряти замовника, не пояснюємо: це з курсу."},
- {t:"Історія: моя помилка",len:"2–3 хв",
-  hook:"Розкажу про помилку, яку я зробила як логіст. Її роблять майже всі на старті.",
-  qs:["Що саме сталося?","Що ти тоді відчувала?","Як виправила ситуацію?","Чого це навчило?"]},
- {t:"Фрази, які логіст не хоче чути",len:"2–3 хв",
-  hook:"Ось фрази, після яких у логіста починається «веселий» день.",
-  qs:["Назви 3–5 фраз, і після кожної коротко поясни, що за нею стоїть","Якщо треба ідеї: «Водій не поїде», «Вантаж ще не готовий», «Заплатимо через 90 днів», «А можна ще одну палету?», «Машина зламалася»"]},
- {t:"Вечір: коли закінчується день",len:"1–2 хв",
-  hook:"Коли насправді закінчується робочий день логіста? Чесно — не тоді, коли закриваєш ноутбук.",
-  qs:["Чи вдається відключитися ввечері?","Що в цій роботі тобі подобається найбільше?"]},
- {t:"Кому підходить ця професія",len:"1–2 хв",
-  hook:"То кому логістика підходить, а кому краще в неї не йти?",
-  qs:["3 риси, які потрібні логісту","Кому ця робота точно не підійде"]},
- {t:"Фінал",len:"20 с",
-  hook:"Для YouTube: «Якщо хочете зрозуміти, чи підходить вам логістика, — безкоштовний урок за посиланням в описі під відео».",
-  qs:["Для Instagram окремо: «Напишіть у коментарях слово „слот“, і я надішлю вам безкоштовний урок»","Запиши обидві фрази, кожну окремо"]}
+const SECS=[
+ {t:"Як я прийшла в логістику",sub:"Головна частина влогу",qs:[
+  "Чому взагалі логістика? Що тебе в ній зачепило",
+  "Як ти обирала, де вчитися, і чому саме Польща",
+  "Що на навчанні виявилося зовсім не таким, як ти уявляла",
+  "Твоя перша робота: як знайшла, як пройшов перший день",
+  "Перший вантаж, який ти вела сама. Що відчувала",
+  "Момент, коли ти зрозуміла: це моє",
+  "Що б ти сказала собі на самому початку"]},
+ {t:"Історії з роботи",sub:"Смішні, дивні, «я в шоці»",qs:[
+  "Найдивніший вантаж, який ти колись везла",
+  "Водій, якого ти запам'ятала назавжди",
+  "Дзвінок посеред ночі або у вихідний: що сталося",
+  "Непорозуміння через мову або через переклад",
+  "Найсмішніша фраза від водія чи замовника",
+  "День, коли все пішло не так, але закінчилося добре",
+  "Твоя власна помилка, з якої зараз смішно"]},
+ {t:"Що можна зняти",sub:"Короткі кадри між розповідями, за бажанням",qs:[
+  "Ранок: кава, ноутбук відкривається, перший погляд у телефон",
+  "Робоче місце: стіл, екран, нотатки",
+  "Дорога: прогулянка, місто, фури на трасі, якщо трапляться",
+  "Ти за роботою: телефонуєш, пишеш (без видимих даних на екрані)",
+  "Кінець дня: закриваєш ноутбук"]},
+ {t:"Питання окремо",sub:"Можна просто відповідати по одному, хтось ставить їх за кадром",qs:[
+  "Логіст — це взагалі про що, якщо пояснити мамі?",
+  "Чи важко жінці в логістиці?",
+  "Скільки мов треба знати?",
+  "Можна працювати з дому?",
+  "Найстресовіший день у твоїй роботі",
+  "Що в цій роботі тобі подобається найбільше",
+  "Кому логістика точно не підійде",
+  "Як ти відпочиваєш і чи вдається відключитися",
+  "Якби не логістика, то що?"]},
+ {t:"Фінал",sub:"Одна фраза в кінці",qs:[
+  "«Напишіть у коментарях, яку історію розповісти наступною — і чи цікаво вам дивитися, як працює логіст»"]}
 ];
-const KEY="vl_vlog_done_v1";
+const KEY="vl_vlog2_done";
 let done={}; try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const total=SECS.reduce((a,s)=>a+s.qs.length,0);
 const list=document.getElementById("list");
-list.innerHTML=BLOCKS.map((b,i)=>`
- <section class="blk${done[i]?" done":""}" data-i="${i}">
-  <h2><small>Блок ${i+1} · ${b.len}</small>${esc(b.t)}</h2>
-  <div class="hook"><b>Перша фраза</b>${esc(b.hook)}</div>
-  <div class="qs"><b>Про що розповісти</b><ul>${b.qs.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div>
-  ${b.warn?`<div class="box dec"><b>Обережно</b>${esc(b.warn)}</div>`:""}
-  <div class="acts"><button class="btn ghost done-btn" data-i="${i}">${done[i]?"✓ Готово":"Готово"}</button></div>
+list.innerHTML=SECS.map((s,i)=>`
+ <section class="blk">
+  <h2><small>${esc(s.sub)}</small>${esc(s.t)}</h2>
+  <div class="qs"><ul>${s.qs.map((q,j)=>`<li class="q${done[i+"-"+j]?" on":""}" data-k="${i}-${j}">${esc(q)}</li>`).join("")}</ul></div>
  </section>`).join("");
-function prog(){const n=BLOCKS.filter((_,i)=>done[i]).length;document.getElementById("cnt").textContent=n+" / "+BLOCKS.length;document.getElementById("bar").style.width=(n/BLOCKS.length*100)+"%"}
-list.addEventListener("click",e=>{const b=e.target.closest(".done-btn");if(!b)return;const i=b.dataset.i;done[i]=!done[i];localStorage.setItem(KEY,JSON.stringify(done));const s=b.closest(".blk");s.classList.toggle("done",!!done[i]);b.textContent=done[i]?"✓ Готово":"Готово";b.classList.toggle("ghost",!done[i]);prog()});
-document.querySelectorAll(".done-btn").forEach(b=>{if(done[b.dataset.i])b.classList.remove("ghost")});
+function prog(){const n=Object.values(done).filter(Boolean).length;document.getElementById("cnt").textContent=n+" / "+total;document.getElementById("bar").style.width=(n/total*100)+"%"}
+list.addEventListener("click",e=>{const li=e.target.closest(".q");if(!li)return;const k=li.dataset.k;done[k]=!done[k];localStorage.setItem(KEY,JSON.stringify(done));li.classList.toggle("on",!!done[k]);prog()});
 prog();
 const pr=document.getElementById("pr");
-document.getElementById("prIn").innerHTML=BLOCKS.map((b,i)=>`<h3>${i+1}. ${esc(b.t)}</h3><p>${esc(b.hook)}</p><ul>${b.qs.map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`).join("");
+document.getElementById("prIn").innerHTML=SECS.map(s=>`<h3>${esc(s.t)}</h3><ul>${s.qs.map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`).join("");
 let pf=+(localStorage.getItem("vl_vlog_pf")||28);pr.style.setProperty("--pf",pf+"px");
 document.getElementById("openPr").onclick=()=>{pr.classList.add("on");document.body.style.overflow="hidden"};
 document.getElementById("closePr").onclick=()=>{pr.classList.remove("on");document.body.style.overflow=""};
