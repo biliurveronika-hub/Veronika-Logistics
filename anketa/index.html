@@ -506,7 +506,9 @@ a{color:var(--blue)}
       track('Lead', { content_name: 'kviz_nomer' });
       stage.querySelector('#askCard').innerHTML = `<div class="big" style="text-align:center;font-size:40px">✅</div>
         <h2 style="text-align:center">${esc(name.split(' ')[0])}, дякую!</h2>
-        <p class="sub" style="text-align:center">Я напишу вам ${ct === 'call' ? 'або подзвоню ' : ''}на ${esc(phone)} найближчим часом.</p>`;
+        <p class="sub" style="text-align:center">Я напишу вам ${ct === 'call' ? 'або подзвоню ' : ''}на ${esc(phone)} найближчим часом. Або напишіть мені напряму — відкриваємо Telegram.</p>
+        <a class="btn" href="https://t.me/veronika_logistics_bot?start=w64668485" target="_blank" rel="noopener" style="background:#229ED9">Перейти в Telegram</a>`;
+      setTimeout(() => { location.href = 'https://t.me/veronika_logistics_bot?start=w64668485'; }, 4000);
     });
   }
 

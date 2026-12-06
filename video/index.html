@@ -743,7 +743,15 @@ fbq('track','ViewContent',{content_name:'vsl'});
       });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || out.ok === false) throw new Error('HTTP ' + res.status);
-      document.getElementById('okHint').textContent = 'Вероніка ' + ct.say + ' найближчим часом, щоб узгодити час і надіслати реквізити.';
+      /* у Telegram-бот: «дякуємо за заявку» + замовлення + кнопка «Написати Вероніці» */
+      const tgUrl = 'https://t.me/veronika_logistics_bot?start=' + (urgent ? 'w64668491' : 'w64668496');
+      const okHint = document.getElementById('okHint');
+      okHint.textContent = 'Вероніка ' + ct.say + ' найближчим часом. Відкриваємо Telegram — там ваше замовлення і кнопка, щоб написати їй напряму.';
+      const tgA = document.createElement('a');
+      tgA.href = tgUrl; tgA.target = '_blank'; tgA.rel = 'noopener'; tgA.className = 'btn btn-dark'; tgA.style.marginTop = '14px';
+      tgA.textContent = 'Перейти в Telegram';
+      okHint.after(tgA);
+      setTimeout(() => { location.href = tgUrl; }, 4000);
       form.classList.add('sent');
       window.fbq && fbq('track', 'Lead', { content_name: 'konsultaciya-vsl' });
       form.scrollIntoView({ block: 'center' });
