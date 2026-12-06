@@ -1864,7 +1864,7 @@ setTimeout(function () {
     <div class="tm-when" id="thWhen"></div>
     <div class="tm-acts">
       <a id="thTg" href="https://t.me/biliur2121" target="_blank" rel="noopener" class="btn btn-green">Перейти в Telegram <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-      <a href="https://www.instagram.com/veronika_logistics/" target="_blank" rel="noopener" class="btn btn-ghost">Instagram ↗</a>
+      <a id="thIg" href="https://www.instagram.com/veronika_logistics/" target="_blank" rel="noopener" class="btn btn-ghost">Instagram ↗</a>
     </div>
     <p class="tm-foot" id="thCd">Відкриваємо Telegram…</p>
   </div>
@@ -2695,6 +2695,13 @@ setTimeout(function () {
     const BOT_START = { p1: 'w64668359', p2: 'w64668497', plan: 'w64668496', urgent: 'w64668491' };
     const tgUrl = 'https://t.me/veronika_logistics_bot?start=' + (isC ? BOT_START[kind()] || BOT_START.plan : BOT_START[pkg()] || BOT_START.p2);
     document.getElementById('thTg').href = tgUrl;
+    /* Instagram — теж у воронку: свій Ref URL на кожен продукт (автоматизації «Сайт IG · …» в ManyChat).
+       ig.me не відкривається у вбудованому браузері Instagram — там лишаємо профіль */
+    const IG_REF = { p1: 'w64669214', p2: 'w64669387', plan: 'w64669385', urgent: 'w64669384' };
+    const igA = document.getElementById('thIg');
+    igA.href = /Instagram/i.test(navigator.userAgent) ? 'https://www.instagram.com/veronika_logistics/'
+      : 'https://ig.me/m/veronika_logistics?ref=' + (isC ? IG_REF[kind()] || IG_REF.plan : IG_REF[pkg()] || IG_REF.p2);
+    igA.onclick = () => { clearInterval(openThanks.t); document.getElementById('thCd').textContent = 'Відкриваємо Instagram…'; };
     document.getElementById('thSub').textContent = 'У Telegram — ваше замовлення і кнопка, щоб написати Вероніці напряму. Або вона сама звʼяжеться з вами найближчим часом.';
     const cd = document.getElementById('thCd');
     let left = 4; cd.textContent = 'Відкриємо Telegram за ' + left + ' с…';
