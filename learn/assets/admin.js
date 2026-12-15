@@ -3,7 +3,17 @@
    ============================================================ */
 import { CONFIG } from './config.js';
 import { API } from './api.js';
-import { COURSE, STEPS, moduleById, PLANS, planOf, lastOpenModule } from './course.js';
+import { COURSE, STEPS, moduleById, PLANS, planOf, lastOpenModule, latin, certName } from './course.js';
+
+/* як імʼя виглядатиме в сертифікаті */
+const certHint = n => certName({ full_name: n })
+  ? 'У сертифікаті: ' + esc(n.trim()) + ' · ' + esc(latin(n))
+  : 'Для сертифіката потрібні імʼя і прізвище, як у документах';
+document.addEventListener('input', e => {
+  if (!e.target.matches('[data-cert]')) return;
+  const out = e.target.parentElement.querySelector('[data-cert-out]');
+  if (out) out.innerHTML = certHint(e.target.value);
+});
 
 /* варіанти «Відкриті модулі»: увесь курс або до певного модуля */
 const openOptions = cur => '<option value="">Увесь курс</option>' +
@@ -74,7 +84,7 @@ function drawStudents() {
       <tr class="st-edit" data-row="${esc(st.email)}" hidden><td colspan="5">
         <form class="edit-form" data-email="${esc(st.email)}">
           <div class="ef-grid">
-            <label class="field"><span>Імʼя та прізвище</span><input name="full_name" value="${esc(st.full_name || '')}"></label>
+            <label class="field"><span>Імʼя та прізвище</span><input name="full_name" value="${esc(st.full_name || '')}" data-cert><small data-cert-out>${certHint(st.full_name)}</small></label>
             <label class="field"><span>Потік / група</span><input name="flow" value="${esc(st.flow || '')}"></label>
             <label class="field"><span>Тариф</span><select name="plan">
               ${Object.values(PLANS).map(pp => `<option value="${pp.id}"${st.plan === pp.id ? ' selected' : ''}>${pp.title} — ${pp.short}</option>`).join('')}

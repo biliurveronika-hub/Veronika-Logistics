@@ -3,7 +3,7 @@
    ============================================================ */
 import { CONFIG } from './config.js';
 import { API } from './api.js';
-import { COURSE, STEPS, moduleById, planOf, isModuleOpen, lastOpenModule } from './course.js';
+import { COURSE, STEPS, moduleById, planOf, isModuleOpen, lastOpenModule, latin, certName } from './course.js';
 
 const view   = document.getElementById('view');
 const boot   = document.getElementById('boot');
@@ -72,7 +72,7 @@ function certBanner(where) {
       <span class="cb-txt">
         <b>${ready ? 'Ваш сертифікат готовий' : 'Сертифікат про проходження курсу'}</b>
         <small>${ready
-          ? 'Завантажте його у PDF і додайте до резюме — так я раджу в ${where}.'
+          ? 'Готовий PDF з вашим іменем — завантажте і додайте до резюме, як я раджу в ${where}.'
           : `Відкриється, коли пройдете всі модулі. Зараз виконано ${o.done} з ${o.total} ${steps_w(o.total)}.`}</small>
       </span>
       <span class="btn ${ready ? 'btn-green' : 'btn-ghost'}">${ready ? 'Завантажити' : 'Подивитися'}${ready ? iconArr : ''}</span>
@@ -709,10 +709,86 @@ function renderMaterials() {
 
 /* ============================================================
    ЕКРАН: СЕРТИФІКАТ
-   Друкується через «Зберегти як PDF» — без сторонніх бібліотек,
-   кирилиця й шрифти сайту зберігаються як є.
+   Імʼя бере з адмінки (учень його не змінює), англійською —
+   транслітерацією. Дата — коли виконано останній крок курсу.
+   PDF збирається в браузері і скачується одним файлом.
    ============================================================ */
-const CERT_NAME_KEY = 'vl_cert_name';
+function certDate() {
+  const ts = Object.values(PROG).filter(v => typeof v === 'string').map(v => new Date(v)).filter(d => !isNaN(d));
+  const d = ts.length ? new Date(Math.max(...ts)) : new Date();
+  return d.toLocaleDateString('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+
+function certHtml(name) {
+  const mods = COURSE.modules.filter(m => m.kind !== 'intro');
+  return `<div class="cert-in">
+      <div class="cert-top">
+        <span class="cert-brand"><i></i>Veronika Logistics</span>
+        <span class="cert-date">Онлайн-курс · Online course</span>
+      </div>
+      <div class="cert-title">
+        <h2>Сертифікат</h2>
+        <p><em>про проходження курсу</em> · Certificate of Completion</p>
+      </div>
+      <div class="cert-who">
+        <small>Видано · Awarded to</small>
+        <div class="cert-name">${esc(name)}</div>
+        <div class="cert-name-en">${esc(latin(name))}</div>
+      </div>
+      <div class="cert-course">
+        <p>за проходження курсу <b>«${esc(COURSE.title)}»</b></p>
+        <p class="pl">for completing the course <b>“International Logistics from Scratch”</b></p>
+      </div>
+      <div class="cert-road"><span></span><i>🏁</i></div>
+      <ol class="cert-mods">${mods.map(m => `<li><b>${esc(m.num)}</b>${esc(m.title)}</li>`).join('')}</ol>
+      <div class="cert-foot">
+        <div>
+          <small>Дата видачі · Date of issue</small>
+          <b>${esc(certDate())}</b>
+        </div>
+        <div class="cert-sign">
+          <span class="sig">Veronika Biliur</span>
+          <b>Veronika Biliur</b>
+          <small>викладач, магістр логістики · Instructor, Master of Logistics</small>
+          <small>Maria Curie-Skłodowska University, Lublin</small>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* бібліотеки для PDF підвантажуються лише при натисканні */
+const loadScript = src => new Promise((ok, bad) => {
+  if (document.querySelector(`script[src="${src}"]`)) return ok();
+  const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad;
+  document.head.appendChild(s);
+});
+
+async function downloadCert(name, btn) {
+  const label = btn.innerHTML;
+  btn.disabled = true; btn.textContent = 'Готуємо PDF…';
+  const box = document.createElement('div');
+  box.className = 'cert cert-render';
+  box.innerHTML = certHtml(name);
+  document.body.appendChild(box);
+  try {
+    await Promise.all([
+      loadScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'),
+      loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js')
+    ]);
+    await document.fonts.ready;
+    const canvas = await window.html2canvas(box, { scale: 2.5, backgroundColor: '#FBFBF7', useCORS: true, logging: false });
+    const pdf = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.93), 'JPEG', 0, 0, 297, 210);
+    pdf.setProperties({ title: 'Сертифікат — ' + name, author: 'Veronika Logistics' });
+    pdf.save('Сертифікат — ' + latin(name) + '.pdf');
+  } catch (e) {
+    toast('Не вдалося зібрати PDF. Перевірте інтернет і спробуйте ще раз', true);
+  } finally {
+    box.remove();
+    btn.disabled = false; btn.innerHTML = label;
+  }
+}
+
 function renderCertificate() {
   if (!certReady()) {
     const o = overall();
@@ -727,81 +803,42 @@ function renderCertificate() {
     return;
   }
 
-  let saved = '';
-  try { saved = localStorage.getItem(CERT_NAME_KEY + ':' + USER.email) || ''; } catch (e) {}
-  const name = saved || USER.full_name || '';
-  const today = new Date().toLocaleDateString('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric' });
-  const mods = COURSE.modules.filter(m => m.kind !== 'intro');
+  const name = certName(USER);
+  if (!name) {
+    view.innerHTML = `<section class="page"><div class="empty">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.8-1.5 7.2 5-2.5 5 2.5-1.5-7.2"/></svg></div>
+      <h3>Курс пройдено — вітаю!</h3>
+      <p>Щоб видати сертифікат, мені потрібні ваше імʼя і прізвище так, як у документах.<br>Напишіть їх мені — я внесу, і сертифікат зʼявиться тут.</p>
+      <p style="margin-top:26px"><a href="https://www.instagram.com/veronika_logistics/" target="_blank" rel="noopener" class="btn-sm">Написати Вероніці ↗</a></p>
+    </div></section>`;
+    return;
+  }
 
   view.innerHTML = `
   <section class="page">
-    <div class="crumbs cert-tools"><a href="#/">Навчання</a><span>/</span><span>Сертифікат</span></div>
-    <div class="page-head cert-tools" style="margin-bottom:22px">
+    <div class="crumbs"><a href="#/">Навчання</a><span>/</span><span>Сертифікат</span></div>
+    <div class="page-head" style="margin-bottom:22px">
       <span class="label green">Курс пройдено</span>
       <h1 style="font-size:clamp(30px,3.8vw,50px)">Ваш <em>сертифікат</em></h1>
-      <p class="lead">Перевірте імʼя — саме так його побачить роботодавець. Для польських фірм можна написати латиницею.</p>
+      <p class="lead">Готовий файл PDF українською та англійською. Додайте його до резюме.</p>
     </div>
 
-    <div class="card cert-tools cert-form">
-      <label for="certName"><b>Імʼя та прізвище на сертифікаті</b></label>
+    <div class="card cert-form">
       <div class="cert-row">
-        <input id="certName" maxlength="60" value="${esc(name)}" placeholder="Напр.: Олена Коваль або Olena Koval" autocomplete="name">
-        <button class="btn btn-green" id="certPrint" type="button">Зберегти як PDF ${iconArr}</button>
+        <div class="cert-who-box">
+          <small class="muted">Сертифікат видано на імʼя</small>
+          <b>${esc(name)}</b>
+          <small class="muted">${esc(latin(name))}</small>
+        </div>
+        <button class="btn btn-green" id="certDl" type="button">Завантажити PDF ${iconArr}</button>
       </div>
-      <small class="muted">Відкриється вікно друку — оберіть «Зберегти як PDF». На телефоні: «Поділитися» → «Друк» або «Зберегти як PDF».</small>
+      <small class="muted">Помилка в імені? Напишіть Вероніці — вона виправить, і сертифікат оновиться.</small>
     </div>
 
     <div class="cert-stage" id="certStage">
-      <div class="cert" id="cert">
-        <div class="cert-in">
-          <div class="cert-top">
-            <span class="cert-brand"><i></i>Veronika Logistics</span>
-            <span class="cert-date">Онлайн-курс · Kurs online</span>
-          </div>
-
-          <div class="cert-title">
-            <h2>Сертифікат</h2>
-            <p><em>про проходження курсу</em> · Certyfikat ukończenia kursu</p>
-          </div>
-
-          <div class="cert-who">
-            <small>Видано · Wydany dla</small>
-            <div class="cert-name" id="certNameOut"></div>
-          </div>
-
-          <div class="cert-course">
-            <p>за проходження курсу <b>«${esc(COURSE.title)}»</b></p>
-            <p class="pl">za ukończenie kursu <b>„Logistyka międzynarodowa od podstaw”</b></p>
-          </div>
-
-          <div class="cert-road"><span></span><i>🏁</i></div>
-
-          <ol class="cert-mods">${mods.map(m => `<li><b>${esc(m.num)}</b>${esc(m.title)}</li>`).join('')}</ol>
-
-          <div class="cert-foot">
-            <div>
-              <small>Дата видачі · Data wydania</small>
-              <b>${esc(today)}</b>
-            </div>
-            <div class="cert-sign">
-              <span class="sig">Veronika Biliur</span>
-              <b>mgr Veronika Biliur</b>
-              <small>викладач, магістр логістики · UMCS, Lublin</small>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="cert" id="cert">${certHtml(name)}</div>
     </div>
   </section>`;
-
-  const inp = document.getElementById('certName');
-  const out = document.getElementById('certNameOut');
-  const paint = () => { out.textContent = inp.value.trim() || 'Ваше імʼя'; out.classList.toggle('empty', !inp.value.trim()); };
-  inp.addEventListener('input', () => {
-    paint();
-    try { localStorage.setItem(CERT_NAME_KEY + ':' + USER.email, inp.value.trim()); } catch (e) {}
-  });
-  paint();
 
   /* на екрані сертифікат А4 масштабується під ширину */
   const stage = document.getElementById('certStage'), cert = document.getElementById('cert');
@@ -813,13 +850,8 @@ function renderCertificate() {
   };
   addEventListener('resize', fit); fit();
 
-  document.getElementById('certPrint').addEventListener('click', () => {
-    if (!inp.value.trim()) { inp.focus(); toast('Впишіть імʼя для сертифіката', true); return; }
-    const t = document.title;
-    document.title = 'Сертифікат — ' + inp.value.trim();
-    window.print();
-    setTimeout(() => { document.title = t; }, 1000);
-  });
+  const btn = document.getElementById('certDl');
+  btn.addEventListener('click', () => downloadCert(name, btn));
 }
 
 /* ============================================================

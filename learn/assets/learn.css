@@ -505,34 +505,36 @@ code.inline{background:var(--ice);border:1px solid var(--powder);border-radius:8
 @media (max-width:640px){.cert-banner{grid-template-columns:auto 1fr;padding:20px}.cert-banner .btn{grid-column:1/-1;justify-content:center}}
 
 .cert-form{margin-bottom:22px}
-.cert-form label{display:block;margin-bottom:10px}
+.cert-who-box{flex:1 1 260px;display:flex;flex-direction:column;gap:2px}
+.cert-who-box b{font-size:22px;letter-spacing:-.02em}
+.cert-row{align-items:center}
+.cert-name-en{font-size:17px;letter-spacing:.08em;color:var(--muted);margin-top:8px;font-weight:600}
+.cert-render{position:fixed !important;left:-12000px;top:0;transform:none !important}
 .cert-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .cert-row input{flex:1 1 260px;min-width:0;padding:14px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:16px}
 .cert-row input:focus{outline:none;border-color:var(--olive-2)}
 .cert-row .btn{flex:0 0 auto}
 
 .cert-stage{position:relative;width:100%;margin-bottom:60px}
-.cert{position:absolute;left:0;top:0;width:1123px;height:794px;transform-origin:0 0;background:#FBFBF7;color:var(--ink);box-shadow:0 30px 70px -40px rgba(20,35,46,.45);border-radius:6px;overflow:hidden}
-.cert::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(164,174,122,.22),transparent 70%);right:-220px;top:-260px}
-.cert::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(157,187,217,.2),transparent 70%);left:-200px;bottom:-260px}
+.cert{position:absolute;left:0;top:0;width:1123px;height:794px;transform-origin:0 0;background:linear-gradient(135deg,#FBFBF7 0%,#FBFBF7 60%,#F1F3E6 100%);color:var(--ink);box-shadow:0 30px 70px -40px rgba(20,35,46,.45);border-radius:6px;overflow:hidden}
 .cert-in{position:absolute;inset:26px;border:1.5px solid var(--sage-l);border-radius:4px;padding:40px 62px 36px;display:flex;flex-direction:column;z-index:1}
 .cert-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--olive)}
 .cert-brand{display:inline-flex;align-items:center;gap:10px}
 .cert-brand i{width:9px;height:9px;border-radius:50%;background:var(--olive)}
 .cert-date{color:var(--muted);letter-spacing:.08em}
 .cert-title{text-align:center;margin-top:30px}
-.cert-title h2{font-size:64px;letter-spacing:-.05em;font-weight:700;color:var(--forest-d)}
-.cert-title p{font-size:17px;color:var(--muted);margin-top:4px}
+.cert-title h2{font-size:64px;line-height:1.2;letter-spacing:-.05em;font-weight:700;color:var(--forest-d)}
+.cert-title p{font-size:17px;line-height:1.4;color:var(--muted);margin-top:10px}
 .cert-title p em{font-size:21px;color:var(--olive)}
-.cert-who{text-align:center;margin-top:34px}
+.cert-who{text-align:center;margin-top:24px}
 .cert-who small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.cert-name{font-family:var(--serif);font-style:italic;font-size:54px;line-height:1.15;color:var(--forest-d);margin-top:6px;padding:0 40px 8px;display:inline-block;border-bottom:1.5px solid var(--sage);min-width:520px}
+.cert-name{font-family:var(--serif);font-style:italic;font-size:52px;line-height:1.15;color:var(--forest-d);margin-top:4px;padding:0 40px 8px;display:inline-block;border-bottom:1.5px solid var(--sage);min-width:520px}
 .cert-name.empty{color:#B7C0C8}
 .cert-course{text-align:center;margin-top:20px;font-size:18px}
 .cert-course .pl{font-size:15px;color:var(--muted);margin-top:2px}
-.cert-road{position:relative;height:2px;margin:24px 40px 0;background:repeating-linear-gradient(90deg,var(--sage) 0 14px,transparent 14px 24px)}
-.cert-road span{position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--olive)}
-.cert-road i{position:absolute;right:-6px;top:-14px;font-style:normal;font-size:20px}
+.cert-road{position:relative;height:0;margin:24px 40px 0;border-top:2px dashed var(--sage)}
+.cert-road span{position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--olive)}
+.cert-road i{position:absolute;right:-6px;top:-16px;line-height:1;font-style:normal;font-size:20px}
 .cert-mods{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 22px;margin:22px 40px 0;font-size:13px;color:var(--muted)}
 .cert-mods li{display:flex;gap:8px;align-items:baseline}
 .cert-mods b{color:var(--olive);font-size:12px}
@@ -540,6 +542,7 @@ code.inline{background:var(--ice);border:1px solid var(--powder);border-radius:8
 .cert-foot small{display:block;font-size:12px;color:var(--muted)}
 .cert-foot b{font-size:16px}
 .cert-sign{text-align:right}
+.cert-sign small+small{margin-top:1px}
 .cert-sign .sig{display:block;font-family:var(--serif);font-style:italic;font-size:34px;color:var(--forest);line-height:1;padding-bottom:6px;border-bottom:1.5px solid var(--sage);margin-bottom:8px}
 
 @media print{

@@ -415,3 +415,32 @@ export const PLANS = {
   }
 };
 export const planOf = p => PLANS[p] || PLANS.support;
+
+/* ============================================================
+   ІМʼЯ ЛАТИНИЦЕЮ для сертифіката — офіційна українська
+   транслітерація (постанова КМУ №55, 2010): Олена Коваль → Olena Koval
+   ============================================================ */
+const TR = { а:'a',б:'b',в:'v',г:'h',ґ:'g',д:'d',е:'e',є:'ie',ж:'zh',з:'z',и:'y',і:'i',ї:'i',й:'i',
+  к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',
+  щ:'shch',ь:'',ю:'iu',я:'ia', ы:'y',э:'e',ё:'io',ъ:'' };
+const TR_START = { є:'ye', ї:'yi', й:'y', ю:'yu', я:'ya' };
+export function latin(name) {
+  return String(name || '').trim().split(/(\s+|-)/).map(w => {
+    const s = w.replace(/[ʼ'’`]/g, '');
+    let out = '';
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i], lo = ch.toLowerCase();
+      let r;
+      if (lo === 'г' && s[i - 1] && s[i - 1].toLowerCase() === 'з') r = 'gh';
+      else if (i === 0 && TR_START[lo]) r = TR_START[lo];
+      else r = lo in TR ? TR[lo] : ch;
+      out += ch !== lo && r ? r[0].toUpperCase() + r.slice(1) : r;
+    }
+    return out;
+  }).join('');
+}
+/* імʼя в сертифікаті: лише те, що внесла Вероніка в адмінці */
+export const certName = u => {
+  const n = String((u && u.full_name) || '').trim();
+  return n && !n.includes('@') && n.split(/\s+/).length >= 2 ? n : '';
+};

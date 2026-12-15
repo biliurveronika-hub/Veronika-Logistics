@@ -128,9 +128,10 @@ export const API = {
   async getProgress(email) {
     if (IS_DEMO) return read(LS.progress, {})[email] || {};
     const s = await client();
-    const { data } = await s.from('progress').select('lesson_id,done').eq('email', email);
+    const { data } = await s.from('progress').select('lesson_id,done,updated_at').eq('email', email);
     const out = {};
-    (data || []).forEach(r => { if (r.done) out[r.lesson_id] = true; });
+    /* значення — дата виконання кроку (для дати в сертифікаті) або true */
+    (data || []).forEach(r => { if (r.done) out[r.lesson_id] = r.updated_at || true; });
     return out;
   },
 
