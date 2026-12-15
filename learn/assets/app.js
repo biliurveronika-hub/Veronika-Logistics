@@ -733,6 +733,7 @@ function certHtml(name) {
       <div class="cert-who">
         <small>Видано · Awarded to</small>
         <div class="cert-name">${esc(name)}</div>
+        <div class="cert-line"></div>
         <div class="cert-name-en">${esc(latin(name))}</div>
       </div>
       <div class="cert-course">
@@ -748,6 +749,7 @@ function certHtml(name) {
         </div>
         <div class="cert-sign">
           <span class="sig">Veronika Biliur</span>
+          <span class="sig-line"></span>
           <b>Veronika Biliur</b>
           <small>викладач, магістр логістики · Instructor, Master of Logistics</small>
           <small>Maria Curie-Skłodowska University, Lublin</small>
