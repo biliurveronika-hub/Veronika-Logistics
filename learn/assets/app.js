@@ -61,6 +61,24 @@ function overall() {
   COURSE.modules.forEach(m => { const s = modStat(m); done += s.done; total += s.total; });
   return { done, total, pct: total ? Math.round(done / total * 100) : 0 };
 }
+/* сертифікат: відкривається, коли пройдено 100% курсу (адмін бачить завжди) */
+const certReady = () => USER.is_admin || overall().pct === 100;
+const lastMod = () => COURSE.modules[COURSE.modules.length - 1];
+function certBanner(where) {
+  const o = overall();
+  const ready = certReady();
+  return `<a class="cert-banner${ready ? ' ready' : ''}" href="#/certificate">
+      <span class="cb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.8-1.5 7.2 5-2.5 5 2.5-1.5-7.2"/></svg></span>
+      <span class="cb-txt">
+        <b>${ready ? 'Ваш сертифікат готовий' : 'Сертифікат про проходження курсу'}</b>
+        <small>${ready
+          ? 'Завантажте його у PDF і додайте до резюме — так я раджу в ${where}.'
+          : `Відкриється, коли пройдете всі модулі. Зараз виконано ${o.done} з ${o.total} ${steps_w(o.total)}.`}</small>
+      </span>
+      <span class="btn ${ready ? 'btn-green' : 'btn-ghost'}">${ready ? 'Завантажити' : 'Подивитися'}${ready ? iconArr : ''}</span>
+    </a>`;
+}
+
 const iconArr = '<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>';
 
 /* ---------------- завантаження даних ---------------- */
@@ -134,6 +152,8 @@ function renderHome() {
       </div>
       <span class="btn btn-green">Відкрити ${iconArr}</span>
     </a>
+
+    ${(o.pct >= 50 || USER.is_admin) ? certBanner('8 модулі') : ''}
 
     <div class="pwd-card" id="pwdCard" hidden>
       <div class="pwd-txt">
@@ -333,6 +353,8 @@ function renderModule(id) {
             ${stepDone(m, 'video') ? '' : iconArr}
           </button>
         </div>` : ''}
+
+        ${m.id === lastMod().id ? certBanner('цьому модулі') : ''}
 
         <div class="tabs" id="tabs">
           <button class="on" data-pane="plan">План уроку</button>
@@ -686,6 +708,121 @@ function renderMaterials() {
 }
 
 /* ============================================================
+   ЕКРАН: СЕРТИФІКАТ
+   Друкується через «Зберегти як PDF» — без сторонніх бібліотек,
+   кирилиця й шрифти сайту зберігаються як є.
+   ============================================================ */
+const CERT_NAME_KEY = 'vl_cert_name';
+function renderCertificate() {
+  if (!certReady()) {
+    const o = overall();
+    const left = COURSE.modules.filter(m => isOpen(m) && !modStat(m).full);
+    view.innerHTML = `<section class="page"><div class="empty">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.8-1.5 7.2 5-2.5 5 2.5-1.5-7.2"/></svg></div>
+      <h3>Сертифікат ще попереду</h3>
+      <p>Він відкриється, коли ви пройдете всі модулі: подивитеся уроки, відкриєте презентації і виконаєте домашні.<br>Зараз виконано ${o.done} з ${o.total} ${steps_w(o.total)} — ${o.pct}%.</p>
+      ${left.length ? `<p style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${left.map(m =>
+        `<a class="btn-sm" href="#/m/${m.id}">${esc(m.num)} · ${esc(m.title)}</a>`).join('')}</p>` : ''}
+    </div></section>`;
+    return;
+  }
+
+  let saved = '';
+  try { saved = localStorage.getItem(CERT_NAME_KEY + ':' + USER.email) || ''; } catch (e) {}
+  const name = saved || USER.full_name || '';
+  const today = new Date().toLocaleDateString('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const mods = COURSE.modules.filter(m => m.kind !== 'intro');
+
+  view.innerHTML = `
+  <section class="page">
+    <div class="crumbs cert-tools"><a href="#/">Навчання</a><span>/</span><span>Сертифікат</span></div>
+    <div class="page-head cert-tools" style="margin-bottom:22px">
+      <span class="label green">Курс пройдено</span>
+      <h1 style="font-size:clamp(30px,3.8vw,50px)">Ваш <em>сертифікат</em></h1>
+      <p class="lead">Перевірте імʼя — саме так його побачить роботодавець. Для польських фірм можна написати латиницею.</p>
+    </div>
+
+    <div class="card cert-tools cert-form">
+      <label for="certName"><b>Імʼя та прізвище на сертифікаті</b></label>
+      <div class="cert-row">
+        <input id="certName" maxlength="60" value="${esc(name)}" placeholder="Напр.: Олена Коваль або Olena Koval" autocomplete="name">
+        <button class="btn btn-green" id="certPrint" type="button">Зберегти як PDF ${iconArr}</button>
+      </div>
+      <small class="muted">Відкриється вікно друку — оберіть «Зберегти як PDF». На телефоні: «Поділитися» → «Друк» або «Зберегти як PDF».</small>
+    </div>
+
+    <div class="cert-stage" id="certStage">
+      <div class="cert" id="cert">
+        <div class="cert-in">
+          <div class="cert-top">
+            <span class="cert-brand"><i></i>Veronika Logistics</span>
+            <span class="cert-date">Онлайн-курс · Kurs online</span>
+          </div>
+
+          <div class="cert-title">
+            <h2>Сертифікат</h2>
+            <p><em>про проходження курсу</em> · Certyfikat ukończenia kursu</p>
+          </div>
+
+          <div class="cert-who">
+            <small>Видано · Wydany dla</small>
+            <div class="cert-name" id="certNameOut"></div>
+          </div>
+
+          <div class="cert-course">
+            <p>за проходження курсу <b>«${esc(COURSE.title)}»</b></p>
+            <p class="pl">za ukończenie kursu <b>„Logistyka międzynarodowa od podstaw”</b></p>
+          </div>
+
+          <div class="cert-road"><span></span><i>🏁</i></div>
+
+          <ol class="cert-mods">${mods.map(m => `<li><b>${esc(m.num)}</b>${esc(m.title)}</li>`).join('')}</ol>
+
+          <div class="cert-foot">
+            <div>
+              <small>Дата видачі · Data wydania</small>
+              <b>${esc(today)}</b>
+            </div>
+            <div class="cert-sign">
+              <span class="sig">Veronika Biliur</span>
+              <b>mgr Veronika Biliur</b>
+              <small>викладач, магістр логістики · UMCS, Lublin</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+  const inp = document.getElementById('certName');
+  const out = document.getElementById('certNameOut');
+  const paint = () => { out.textContent = inp.value.trim() || 'Ваше імʼя'; out.classList.toggle('empty', !inp.value.trim()); };
+  inp.addEventListener('input', () => {
+    paint();
+    try { localStorage.setItem(CERT_NAME_KEY + ':' + USER.email, inp.value.trim()); } catch (e) {}
+  });
+  paint();
+
+  /* на екрані сертифікат А4 масштабується під ширину */
+  const stage = document.getElementById('certStage'), cert = document.getElementById('cert');
+  const fit = () => {
+    if (!document.body.contains(stage)) return removeEventListener('resize', fit);
+    const k = Math.min(1, stage.clientWidth / 1123);
+    cert.style.transform = `scale(${k})`;
+    stage.style.height = (794 * k) + 'px';
+  };
+  addEventListener('resize', fit); fit();
+
+  document.getElementById('certPrint').addEventListener('click', () => {
+    if (!inp.value.trim()) { inp.focus(); toast('Впишіть імʼя для сертифіката', true); return; }
+    const t = document.title;
+    document.title = 'Сертифікат — ' + inp.value.trim();
+    window.print();
+    setTimeout(() => { document.title = t; }, 1000);
+  });
+}
+
+/* ============================================================
    РОУТЕР
    ============================================================ */
 function route() {
@@ -699,6 +836,7 @@ function route() {
   if (h.startsWith('/m/')) return renderModule(h.slice(3));
   if (h === '/homework')  return renderHomework();
   if (h === '/materials') return renderMaterials();
+  if (h === '/certificate') return renderCertificate();
   return renderHome();
 }
 
