@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Зйомка: 26 грудня і 2 січня</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F5; --paper:#F8FAFC; --white:#fff;
+  --ink:#14232E; --muted:#546473; --line:rgba(20,35,46,.12);
+  --forest:#244A5E; --forest-d:#17313F;
+  --blue:#3E6E91; --sky-l:#CFE0EF; --powder:#BDD1E6; --ice:#E3ECF4;
+  --ios:#34C759; --ph:#FFF1C2;
+  --r-lg:26px;
+  --wrap:760px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --serif:'Playfair Display',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 16px}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1.1}
+
+.top{position:sticky;top:0;z-index:40;background:rgba(238,242,245,.92);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);padding:10px 0 0}
+.top label{display:flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:0 14px;height:46px}
+.top label span{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.top input{border:0;outline:0;background:transparent;width:100%;min-width:0;font-size:16px;font-weight:600}
+.top label:focus-within{border-color:var(--blue)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--white);border:1px solid var(--line);white-space:nowrap}
+
+.hero{padding:30px 0 4px}
+.label{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 9px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.label::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.hero h1{font-size:clamp(30px,7vw,46px);margin:14px 0 10px}
+.hero h1 em{color:var(--blue)}
+.hero p{color:var(--muted);font-size:16px}
+.ph{background:var(--ph);border-radius:6px;padding:0 4px;font-weight:700;color:#7A5300}
+.who{background:var(--sky-l);border-radius:6px;padding:0 4px;font-weight:700;color:var(--forest-d)}
+
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;font-size:13.5px;font-weight:700;color:var(--forest)}
+.flow span{background:var(--ice);border-radius:999px;padding:6px 11px}
+
+section.sec{padding:38px 0 0}
+.sec-head{display:flex;align-items:baseline;gap:10px}
+.sec-head .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--forest-d);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;transform:translateY(-3px)}
+.sec h2{font-size:clamp(23px,5vw,30px)}
+.sec .intro{color:var(--muted);font-size:15px;margin:8px 0 4px}
+
+.s{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 16px 16px;margin-top:12px}
+.s h3{font-size:17.5px;letter-spacing:-.02em;line-height:1.3}
+.msgs{display:grid;gap:10px;margin-top:12px}
+.msg{background:var(--white);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:14px 15px;font-size:15.5px;white-space:pre-line}
+.msg .t{display:block}
+.msg .bar{display:flex;justify-content:flex-end;margin-top:10px}
+.copy{display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;background:var(--forest-d);color:#fff;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;transition:transform .25s var(--ease),background .25s}
+.copy:active{transform:scale(.96)}
+.copy.ok{background:var(--ios)}
+.copy svg{width:15px;height:15px}
+.note{margin-top:10px;font-size:14px;color:var(--muted);padding-left:12px;border-left:3px solid var(--powder)}
+
+/* ---------- тарифи ---------- */
+.offer{margin-top:18px;background:linear-gradient(135deg,#9DBBD9 0%,#BDD1E6 55%,#E3ECF4 100%);border-radius:var(--r-lg);padding:20px 18px;color:var(--forest-d)}
+.offer b.big{display:block;font-size:20px;letter-spacing:-.02em;line-height:1.25}
+.offer p{font-size:15px;margin-top:6px;color:#2A4A5E}
+.tariffs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.tf{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 18px;display:flex;flex-direction:column}
+.tf.dark{background:var(--forest-d);border-color:var(--forest-d);color:#fff}
+.tf .tag{align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--ice);color:var(--blue)}
+.tf.dark .tag{background:var(--ios);color:#fff}
+.tf h3{font-size:22px;margin-top:12px}
+.tf .sub{font-size:14px;color:var(--muted);margin-top:4px}
+.tf.dark .sub{color:#A9BCCB}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:14px}
+.price b{font-size:36px;letter-spacing:-.04em;line-height:1}
+.price s{font-size:18px;color:var(--muted);font-weight:600}
+.tf.dark .price s{color:#7D95A8}
+.price-note{font-size:13px;font-weight:700;color:var(--forest);margin-top:4px}
+.tf.dark .price-note{color:var(--sky-l)}
+.tf ul{list-style:none;margin-top:14px;display:grid;gap:8px;font-size:14.5px}
+.tf li{position:relative;padding-left:24px;line-height:1.4}
+.tf li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:var(--ios) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 13l4 4L19 7'/></svg>") center/11px no-repeat}
+.tf li.no{color:var(--muted)}
+.tf li.no::before{background:#D9E1E8 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round'><path d='M7 7l10 10M17 7 7 17'/></svg>") center/10px no-repeat}
+.tf li b{font-weight:700}
+.tf.dark li{color:#E3ECF4}
+.tf .for{margin-top:auto;padding-top:14px;font-size:13.5px;color:var(--muted)}
+.tf.dark .for{color:#A9BCCB}
+.bonus{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px}
+.bonus h3{font-size:18px}
+.bonus ul{list-style:none;margin-top:10px;display:grid;gap:8px}
+.bonus li{display:flex;gap:10px;font-size:14.5px;line-height:1.4}
+.bonus li i{flex:none;font-style:normal;width:28px;height:28px;border-radius:9px;background:var(--ice);display:grid;place-items:center;font-size:15px}
+.bonus li small{display:block;color:var(--muted);font-size:13px}
+@media (max-width:640px){.tariffs{grid-template-columns:1fr}}
+
+footer{margin-top:60px;background:var(--forest-d);color:#A9BCCB;padding:30px 0 calc(30px + env(safe-area-inset-bottom));border-radius:var(--r-lg) var(--r-lg) 0 0;font-size:14px}
+footer b{color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,160%);background:var(--forest-d);color:#fff;font-size:14px;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 14px 34px -14px rgba(23,49,63,.7);transition:transform .45s var(--ease);z-index:60;white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+<style>
+.say{list-style:none;display:grid;gap:8px;margin-top:12px}
+.say li{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:13px 15px;font-size:18px;line-height:1.45}
+.say li.st{background:var(--ice);font-weight:700}
+.lab{display:block;font-size:13px;font-weight:700;color:var(--blue);margin-bottom:3px}
+.tip{margin-top:10px;font-size:15px;color:var(--muted)}
+.ep{margin-top:16px;font-size:17px;font-weight:800}
+.done{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:700;font-size:15px;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:#34C759}
+</style></head><body>
+<main class="wrap">
+<header class="hero"><span class="label">Зйомка рилсів</span><h1>Що сказати <em>в камеру</em></h1>
+<p>Знімай вертикально, телефон на рівні очей, обличчя до вікна. Одна фраза — один дубль. Початок скажи в обох варіантах, решту один раз. Якщо фраза не твоя, скажи своїми словами.</p></header>
+<section class="sec" id="d1"><div class="sec-head"><span class="n">1</span><h2>Субота, 26 грудня</h2></div><p class="intro">Чотири відео, приблизно година.</p>
+<p class="ep">Для профілю</p>
+<article class="s" id="o1">
+<h3>Новорічний стіл</h3>
+<p class="tip">Стань біля столу або ялинки. Можна тримати в руках мандарин.</p>
+<ul class="say"><li class="st"><span class="lab">Початок 1</span>Подивіться на свій новорічний стіл. Майже все на ньому приїхало фурою.</li><li class="st"><span class="lab">Початок 2</span>Хто насправді привіз вам Новий рік? Підказка: він був не на оленях.</li><li>Мандарини, скажімо, з Іспанії. Сир з Нідерландів. Іграшки на ялинку з Польщі.</li><li>І за кожною коробкою стояла людина з телефоном, яка перевіряла, чи фура вже на місці.</li><li>Це логіст. Ви його не бачите. Але без нього на столі було б значно менше.</li><li>Цікаво, чи вийшов би логіст із вас? Напишіть «тест».</li></ul>
+<label class="done"><input type="checkbox" data-k="o1">Знято</label>
+</article>
+<article class="s" id="o2">
+<h3>П’ятниця, 16:57</h3>
+<p class="tip">За столом з ноутбуком. Телефон поклади поруч. Говори спокійно, з серйозним обличчям, тоді смішніше.</p>
+<ul class="say"><li class="st"><span class="lab">Початок 1</span>П’ятниця, шістнадцята п’ятдесят сім. Я вже закриваю ноутбук.</li><li class="st"><span class="lab">Початок 2</span>Найстрашніший час для логіста? П’ятниця, шістнадцята п’ятдесят сім.</li><li>Дзвонить телефон. Я не дивлюся. Якщо не дивитися, може, це не мені.</li><li>«Вероніко, тут одна дрібничка».</li><li>Дрібничка важить вісімнадцять тонн. І забрати її треба сьогодні.</li><li>Відкриваю ноутбук назад. Вихідні почнуться трохи пізніше.</li><li>Надішліть тому, у кого робота теж любить п’ятницю.</li></ul>
+<label class="done"><input type="checkbox" data-k="o2">Знято</label>
+</article>
+<p class="ep">Для реклами</p>
+<article class="s" id="t1">
+<h3>Офіціант, який став логістом</h3>
+<p class="tip">Говори просто в камеру, як знайомій людині. Світле місце, без музики.</p>
+<ul class="say"><li class="st"><span class="lab">Початок 1</span>Мій учень Сергій був офіціантом. Сьогодні він логіст.</li><li class="st"><span class="lab">Початок 2</span>«Без досвіду в логістику не візьмуть». Розкажу про свого учня.</li><li>Він прийшов до мене без жодного дня досвіду в логістиці.</li><li>Ми почали з нуля: хто такий логіст, де він бере вантаж і як говорить з водієм.</li><li>Не обіцяю, що в кожного буде так само. Гарантії роботи не дасть ніхто.</li><li>Але почати без досвіду можна.</li><li>Натисніть кнопку під відео й напишіть «слот». Надішлю вам безкоштовне відео.</li></ul>
+<label class="done"><input type="checkbox" data-k="t1">Знято</label>
+</article>
+<article class="s" id="t2">
+<h3>Логістика підходить не всім</h3>
+<p class="tip">Спокійно й чесно, без усмішки на першій фразі.</p>
+<ul class="say"><li class="st"><span class="lab">Початок 1</span>Логістика підходить не всім. Кажу це як логіст.</li><li class="st"><span class="lab">Початок 2</span>Не йдіть у логістику, якщо ненавидите говорити по телефону.</li><li>Якщо вас дратують дзвінки, буде важко. Якщо любите, щоб день ішов чітко за планом, теж.</li><li>А якщо вмієте тримати в голові кілька справ і говорити спокійно, коли всі нервують, придивіться.</li><li>Я записала відео: що це за робота і з чого починають.</li><li>Натисніть кнопку під відео й напишіть «слот». Надішлю вам безкоштовне відео.</li></ul>
+<label class="done"><input type="checkbox" data-k="t2">Знято</label>
+</article>
+</section>
+
+<section class="sec" id="d2"><div class="sec-head"><span class="n">2</span><h2>Субота, 2 січня</h2></div><p class="intro">Ще чотири. Якщо 2 січня відпочиваєш, перенесемо на 9-те.</p>
+<p class="ep">Для профілю</p>
+<article class="s" id="o3">
+<h3>Перший тиждень логіста (3 короткі серії)</h3>
+<p class="tip">Три окремі відео по 15 секунд. Одне місце й один одяг, щоб було видно, що це серіал.</p>
+<p class="ep">День перший</p><ul class="say"><li class=st>Перший день логіста. Дзвонить водій: «Стою на рампі, скинь слот».</li><li>Новачок киває. Він не зрозумів жодного слова.</li><li>Слот — це час, на який машину чекають на завантаженні. Як запис до лікаря.</li><li>Завтра день другий. Там веселіше.</li></ul>
+<p class="ep">День другий</p><ul class="say"><li class=st>Другий день логіста. Новачок знайшов машину. Радіє.</li><li>Машина в Португалії. Вантаж у Польщі.</li><li>Між ними понад дві з половиною тисячі кілометрів. І їх теж хтось має оплатити.</li><li>Шукаємо далі. Завтра день третій.</li></ul>
+<p class="ep">День третій</p><ul class="say"><li class=st>Третій день логіста. Водій пише: «Я на місці». Новачок передає клієнту: «Машина на місці!»</li><li>Клієнт відповідає: «А в нас її немає».</li><li>Бо міст із такою назвою в Німеччині кілька. Водій стоїть в іншому.</li><li>Тепер новачок перевіряє індекс. Хочете подивитися на цю роботу зсередини? Напишіть «слот».</li></ul>
+<label class="done"><input type="checkbox" data-k="o3">Знято</label>
+</article>
+<article class="s" id="o4">
+<h3>Справжній дзвінок</h3>
+<p class="tip">Телефон біля вуха, без гучного зв’язку: у кадрі чути тільки тебе. Не називай імен, фірм і номерів. Зніми 2–3 дзвінки, оберемо найкращий.</p>
+<ul class="say"><li class="st"><span class="lab">Початок 1</span>Зараз подзвоню перевізнику й спробую домовитися про ціну. Дивіться на моє обличчя.</li><li class="st"><span class="lab">Початок 2</span>Ось так звучить робота логіста. Дзвоню.</li><li>(справжній дзвінок, говориш як завжди)</li><li>Домовилися. [або] Не домовилися. Так теж буває.</li><li>Хочете зрозуміти, що тут щойно відбулося? Напишіть «слот».</li></ul>
+<label class="done"><input type="checkbox" data-k="o4">Знято</label>
+</article>
+<p class="ep">Для реклами</p>
+<article class="s" id="t3">
+<h3>Нова професія після 35</h3>
+<p class="tip">Вдома, за столом або з чашкою. Тепло, без поспіху.</p>
+<ul class="say"><li class="st"><span class="lab">Початок 1</span>Вчитися нової професії після тридцяти п’яти — нормально.</li><li class="st"><span class="lab">Початок 2</span>«Пізно вже щось міняти». А чому пізно?</li><li>У логістиці важливо домовлятися, рахувати й доводити справу до кінця.</li><li>Цього вчить не тільки університет. Цього вчать робота, діти й переїзд в іншу країну.</li><li>А слова, біржі й документи можна вивчити.</li><li>Натисніть кнопку під відео й напишіть «слот». Надішлю вам безкоштовне відео.</li></ul>
+<label class="done"><input type="checkbox" data-k="t3">Знято</label>
+</article>
+<article class="s" id="t4">
+<h3>Час, гроші чи страх</h3>
+<p class="tip">Загинай пальці: один, два, три.</p>
+<ul class="say"><li class="st"><span class="lab">Початок 1</span>Час, гроші чи страх, що не вийде. Що зупиняє найчастіше?</li><li class="st"><span class="lab">Початок 2</span>Три причини так і не почати вчитися. Розберемо кожну.</li><li>Час. У моєму курсі немає фіксованого старту, ви йдете у своєму темпі.</li><li>Гроші. Спочатку подивіться безкоштовне відео, а вже потім вирішуйте.</li><li>Страх. Досвід не потрібен, починаємо з нуля.</li><li>Натисніть кнопку під відео й напишіть «слот». Надішлю вам безкоштовне відео.</li></ul>
+<label class="done"><input type="checkbox" data-k="t4">Знято</label>
+</article>
+</section>
+
+</main>
+<script>document.querySelectorAll('[data-k]').forEach(c=>{const k='vl_z26_'+c.dataset.k;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}c.onchange=()=>{try{localStorage.setItem(k,c.checked?'1':'')}catch(e){}}})</script>
+</body></html>
